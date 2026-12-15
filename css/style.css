@@ -86,6 +86,19 @@
       margin: 10px 0;
     }
 
+    ul.consultancy-list {
+      max-width: 800px;
+      margin: 12px auto 24px;
+      padding-left: 24px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    ul.consultancy-list li {
+      margin: 6px 0;
+    }
+
     /* Estilos para la galería */
     .gallery {
       display: grid; /* Activa el modo grid */
