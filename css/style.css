@@ -106,6 +106,12 @@
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
     }
 
+    .gallery-index img {
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+    }
+
     .gallery img:hover {
       transform: scale(1.1); /* Crecimiento al pasar el mouse */
       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
