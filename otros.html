@@ -4,154 +4,441 @@
   <link rel="icon" href="fotos/logo.PNG" type="image/PNG">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Misc EEMR</title>
+  <title>Code Library &amp; Outreach — Erick Mendoza</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-title-en="Code Library &amp; Outreach — Erick Mendoza" data-title-es="Códigos y Divulgación — Erick Mendoza">
 
-  <header>
-    <img src="fotos/logo.PNG" alt="Logo" class="imagen-derecha">
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="formacion.html">Formation</a></li>
-        <li><a href="proyectos.html">Projects</a></li>
-        <li><a href="otros.html">Misc</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <span class="brand-text">
+          <span class="brand-name">Erick E. Mendoza Ruiz</span>
+          <span class="brand-sub" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-en="Home" data-es="Inicio">Home</a></li>
+          <li><a href="pr.html" data-en="Consultancy" data-es="Consultoría">Consultancy</a></li>
+          <li><a href="acad.html" data-en="Research" data-es="Investigación">Research</a></li>
+          <li><a href="proyectos.html" data-en="Projects" data-es="Proyectos">Projects</a></li>
+          <li><a href="formacion.html" data-en="Formation" data-es="Formación">Formation</a></li>
+          <li><a href="otros.html" class="active" data-en="Code &amp; Misc" data-es="Códigos">Code &amp; Misc</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+        </div>
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-nav-cta" data-en="Contact" data-es="Cotizar">Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h1>Bionautica</h1>
-      <p>
-        Bionautica is an informal scientific outreach project that organizes seminars, 
-        fieldwork campaigns, and the dissemination of formal research results. 
-        It also features environmental memes and is recognized as an environmentalist collective. 
-        <strong>CLICK ON THE IMAGE</strong>
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <span class="eyebrow" data-en="Open Tools &amp; Outreach" data-es="Herramientas Abiertas y Divulgación">Open Tools &amp; Outreach</span>
+      <h1 data-en="Geospatial Code Library &amp; Bionautica" data-es="Biblioteca de Scripts Geoespaciales y Bionautica">Geospatial Code Library &amp; Bionautica</h1>
+      <p data-en="29 open scripts for raster processing, LiDAR, remote sensing, and forest hydrology, plus scientific outreach with Bionautica."
+         data-es="29 scripts abiertos para procesamiento ráster, LiDAR, teledetección e hidrología forestal, además de divulgación científica con Bionautica.">
+        29 open scripts for raster processing, LiDAR, remote sensing, and forest hydrology, plus scientific outreach with Bionautica.
       </p>
+    </div>
+  </section>
 
-      <div class="image-container">
-        <a href="https://www.facebook.com/bionautica.mx" target="_blank">
-          <img src="fotos/bion.jpg" alt="ot1" style="width: 500px; height: auto; display: block; margin: 0 auto;">
+  <main class="container">
+
+    <!-- BIONAUTICA -->
+    <section class="section-block">
+      <article class="feature-card bionautica-card">
+        <a href="https://www.facebook.com/bionautica.mx" target="_blank" rel="noopener" class="feature-card-media" style="height:100%;">
+          <img src="fotos/bion.jpg" alt="Bionautica Collective">
+          <span class="feature-tag" data-en="Outreach Collective" data-es="Colectivo de Divulgación">Outreach Collective</span>
         </a>
-      </div>
+        <div class="feature-card-body">
+          <span class="section-eyebrow" data-en="Science Communication" data-es="Divulgación Científica">Science Communication</span>
+          <h3 style="font-size:1.45rem;">Bionautica</h3>
+          <p data-en="Bionautica is an informal scientific outreach project that organizes seminars, fieldwork campaigns, and dissemination of formal research results, alongside environmental memes and community action."
+             data-es="Bionautica es un proyecto de divulgación científica que organiza seminarios, salidas de campo y difusión de resultados de investigación formal, además de contenido ambiental y comunidad.">
+            Bionautica is an informal scientific outreach project that organizes seminars, fieldwork campaigns, and dissemination of formal research results, alongside environmental memes and community action.
+          </p>
+          <div>
+            <a href="https://www.facebook.com/bionautica.mx" target="_blank" rel="noopener" class="btn-outline"
+               data-en="Visit Bionautica on Facebook ↗" data-es="Visitar Bionautica en Facebook ↗">Visit Bionautica on Facebook ↗</a>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <hr>
-
-    <section>
-      <h1>Code Snippets &amp; Scripts</h1>
-      <p>
-        These scripts were developed with AI assistance to streamline my daily workflow in geospatial analysis, remote sensing, LiDAR processing, and forest hydrology. 
-        I hope you find them useful for your own projects.
-      </p>
-
-      <h2 class="code-category">Raster Processing &amp; Spatial Analysis</h2>
-      <div class="code-list">
-        <p><strong>Integer Type Casting (Python):</strong> Casts a matrix or raster image to integer type.<br>
-        <a href="códigos/castinteger.py" download>View Code</a></p>
-
-        <p><strong>Morphological Closing (Python):</strong> Performs morphological closing on a raster image.<br>
-        <a href="códigos/cerradura.py" download>View Code</a></p>
-
-        <p><strong>Custom-Kernel Morphological Closing (Python):</strong> Performs morphological closing with a customizable kernel.<br>
-        <a href="códigos/cerraduraxkernel.py" download>View Code</a></p>
-
-        <p><strong>Binary Despeckle Filter (Python):</strong> Removes isolated pixels from a binary image.<br>
-        <a href="códigos/eliminariaslados.py" download>View Code</a></p>
-
-        <p><strong>Single-Band Extraction (Python):</strong> Extracts individual bands from a multi-band raster image.<br>
-        <a href="códigos/extreaer1banda.py" download>View Code</a></p>
-
-        <p><strong>Moran's Index Spatial Autocorrelation (Python):</strong> Calculates Moran's Index for a raster.<br>
-        <a href="códigos/IM_EEMR.py" download>View Code</a></p>
-
-        <p><strong>Constant NoData / NA Filler (Python):</strong> Fills NA/missing raster values with a specified constant.<br>
-        <a href="códigos/llenarNA.py" download>View Code</a></p>
-
-        <p><strong>QGIS Binary Patch Size Filter (PyQGIS):</strong> Loads and filters binary raster patches by size in QGIS.<br>
-        <a href="códigos/filtrotamaños.txt" download>View Code</a></p>
-
-        <p><strong>Fixed-Extent Vector Rasterization (PyQGIS):</strong> Rasterizes vector layers to an exact bounding box and resolution filling background pixels with zero.<br>
-        <a href="códigos/rasterizarcon0v2.py" download>View Code</a></p>
-
-        <p><strong>Raster Spike &amp; NoData Filter (Python / GDAL):</strong> Robust 3×3 neighborhood mean filter that removes extreme outlier spikes and fills NoData gaps.<br>
-        <a href="códigos/spikes.py" download>View Code</a></p>
-
-        <p><strong>Logical Raster Alignment &amp; Overlay (Python / GDAL):</strong> Reprojects and aligns a secondary raster to a base grid and applies conditional pixel replacement.<br>
-        <a href="códigos/superposicionraster.py" download>View Code</a></p>
-
-        <p><strong>Markov Chain Urban Expansion Projection (R):</strong> Computes land-use transition matrices and Markov Chain projections with <code>terra</code> and <code>markovchain</code>.<br>
-        <a href="códigos/markov80zmvmurb.R" download>View Code</a></p>
+    <!-- CODE SNIPPETS -->
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-eyebrow" data-en="Downloadable Scripts" data-es="Scripts Descargables">Downloadable Scripts</span>
+        <h2 data-en="Code Snippets &amp; Geospatial Workflows" data-es="Scripts y Flujos de Trabajo Geoespaciales">Code Snippets &amp; Geospatial Workflows</h2>
+        <p data-en="Developed with AI assistance to streamline daily geospatial, LiDAR, remote sensing, and hydrological workflows. Free to download and adapt."
+           data-es="Desarrollados con asistencia de IA para agilizar flujos diarios en geomática, LiDAR, teledetección e hidrología. Libres para descargar y adaptar.">
+          Developed with AI assistance to streamline daily geospatial, LiDAR, remote sensing, and hydrological workflows. Free to download and adapt.
+        </p>
       </div>
 
-      <h2 class="code-category">Remote Sensing &amp; LiDAR</h2>
-      <div class="code-list">
-        <p><strong>Sentinel-2 Random Forest Classification (Google Earth Engine):</strong> Supervised land-cover classification of Sentinel-2 imagery using Random Forest in GEE.<br>
-        <a href="códigos/RForestgee.txt" download>View Code</a></p>
+      <h3 class="code-category-title" data-en="Raster Processing &amp; Spatial Analysis" data-es="Procesamiento Ráster y Análisis Espacial">Raster Processing &amp; Spatial Analysis</h3>
+      <div class="code-grid">
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Integer Type Casting" data-es="Conversión a Tipo Entero">Integer Type Casting</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Casts a matrix or raster image to integer type." data-es="Convierte una matriz o imagen ráster a tipo entero.">Casts a matrix or raster image to integer type.</p>
+          </div>
+          <a href="códigos/castinteger.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
 
-        <p><strong>Sentinel-2 Linear Discriminant Analysis — LDA (Google Earth Engine):</strong> Applies LDA transformation on Sentinel-2 imagery with confusion matrix, overall accuracy, and Kappa index.<br>
-        <a href="códigos/LDAgee.txt" download>View Code</a></p>
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Morphological Closing" data-es="Cerradura Morfológica">Morphological Closing</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Performs morphological closing on a raster image." data-es="Aplica cerradura morfológica sobre una imagen ráster.">Performs morphological closing on a raster image.</p>
+          </div>
+          <a href="códigos/cerradura.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
 
-        <p><strong>LiDAR Point Cloud Viewer &amp; Vegetation Stratum Filter — Xeri v2.0 (Python):</strong> Desktop GUI tool (<code>laspy</code>, <code>tkinter</code>, <code>scipy</code>) to visualize point clouds, filter herbaceous/shrub strata, and export ground meshes to PLY.<br>
-        <a href="códigos/xeri2v0.py" download>View Code</a></p>
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Custom-Kernel Closing" data-es="Cerradura con Kernel Personalizado">Custom-Kernel Closing</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Performs morphological closing with a customizable kernel." data-es="Aplica cerradura morfológica con kernel configurable.">Performs morphological closing with a customizable kernel.</p>
+          </div>
+          <a href="códigos/cerraduraxkernel.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Binary Despeckle Filter" data-es="Eliminación de Píxeles Aislados">Binary Despeckle Filter</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Removes isolated pixels from a binary image." data-es="Elimina píxeles aislados (ruido) en imágenes binarias.">Removes isolated pixels from a binary image.</p>
+          </div>
+          <a href="códigos/eliminariaslados.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Single-Band Extraction" data-es="Extracción de Banda Individual">Single-Band Extraction</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Extracts individual bands from a multi-band raster image." data-es="Extrae bandas individuales de un ráster multibanda.">Extracts individual bands from a multi-band raster image.</p>
+          </div>
+          <a href="códigos/extreaer1banda.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Moran's Index (Spatial Autocorrelation)" data-es="Índice de Moran (Autocorrelación Espacial)">Moran's Index (Spatial Autocorrelation)</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Calculates Moran's Index for a raster layer." data-es="Calcula el Índice de Moran sobre un archivo ráster.">Calculates Moran's Index for a raster layer.</p>
+          </div>
+          <a href="códigos/IM_EEMR.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Constant NoData / NA Filler" data-es="Relleno de Valores NA / NoData">Constant NoData / NA Filler</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Fills NA/missing raster values with a specified constant." data-es="Rellena valores faltantes/NA en un ráster con una constante.">Fills NA/missing raster values with a specified constant.</p>
+          </div>
+          <a href="códigos/llenarNA.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="QGIS Binary Patch Size Filter" data-es="Filtro de Tamaños en QGIS">QGIS Binary Patch Size Filter</h3>
+              <span class="lang-tag">PyQGIS</span>
+            </div>
+            <p data-en="Loads and filters binary raster patches by size in QGIS." data-es="Carga y filtra parches ráster binarios por tamaño en QGIS.">Loads and filters binary raster patches by size in QGIS.</p>
+          </div>
+          <a href="códigos/filtrotamaños.txt" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Fixed-Extent Vector Rasterization" data-es="Rasterización con Extensión Fija">Fixed-Extent Vector Rasterization</h3>
+              <span class="lang-tag">PyQGIS</span>
+            </div>
+            <p data-en="Rasterizes shapefiles to an exact bounding box and resolution filling background with zero." data-es="Rasteriza shapefiles a una extensión y resolución exactas rellenando el fondo con cero.">Rasterizes shapefiles to an exact bounding box and resolution filling background with zero.</p>
+          </div>
+          <a href="códigos/rasterizarcon0v2.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Raster Spike &amp; NoData Filter" data-es="Filtro de Picos (Spikes) y NoData">Raster Spike &amp; NoData Filter</h3>
+              <span class="lang-tag">GDAL</span>
+            </div>
+            <p data-en="Robust 3×3 neighborhood mean filter that removes extreme outlier spikes and fills NoData gaps." data-es="Filtro robusto de media 3×3 para remover valores atípicos extremos y rellenar huecos NoData.">Robust 3×3 neighborhood mean filter that removes extreme outlier spikes and fills NoData gaps.</p>
+          </div>
+          <a href="códigos/spikes.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Logical Raster Alignment &amp; Overlay" data-es="Alineación y Superposición Lógica Ráster">Logical Raster Alignment &amp; Overlay</h3>
+              <span class="lang-tag">GDAL</span>
+            </div>
+            <p data-en="Reprojects and aligns a secondary raster to a base grid and performs conditional pixel replacement." data-es="Reproyecta y alinea un ráster secundario a una malla base realizando reemplazo condicional de píxeles.">Reprojects and aligns a secondary raster to a base grid and performs conditional pixel replacement.</p>
+          </div>
+          <a href="códigos/superposicionraster.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Markov Chain Urban Projection" data-es="Proyección Urbana con Cadenas de Markov">Markov Chain Urban Projection</h3>
+              <span class="lang-tag">R</span>
+            </div>
+            <p data-en="Computes land-use transition matrices and Markov Chain projections using terra and markovchain." data-es="Calcula matrices de transición de uso de suelo y proyecciones de Markov con terra y markovchain.">Computes land-use transition matrices and Markov Chain projections using terra and markovchain.</p>
+          </div>
+          <a href="códigos/markov80zmvmurb.R" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
       </div>
 
-      <h2 class="code-category">Hydrology, Watersheds &amp; Climate Balance</h2>
-      <div class="code-list">
-        <p><strong>SCS Curve Number Surface Runoff (PyQGIS):</strong> Computes spatial surface runoff (Q) from precipitation and Curve Number rasters with initial abstraction condition.<br>
-        <a href="códigos/escurrimiento_bh.py" download>View Code</a></p>
+      <h3 class="code-category-title" data-en="Remote Sensing &amp; LiDAR" data-es="Teledetección y LiDAR">Remote Sensing &amp; LiDAR</h3>
+      <div class="code-grid">
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Sentinel-2 Random Forest Classification" data-es="Clasificación Random Forest en Sentinel-2">Sentinel-2 Random Forest Classification</h3>
+              <span class="lang-tag">GEE</span>
+            </div>
+            <p data-en="Supervised land-cover classification of Sentinel-2 imagery using Random Forest in Google Earth Engine." data-es="Clasificación supervisada de cobertura con imágenes Sentinel-2 mediante Random Forest en Google Earth Engine.">Supervised land-cover classification of Sentinel-2 imagery using Random Forest in Google Earth Engine.</p>
+          </div>
+          <a href="códigos/RForestgee.txt" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
 
-        <p><strong>SMN Weather Station Scraper (R Markdown):</strong> Scrapes and parses Mexican National Meteorological Service (SMN) station tables by state into CSV.<br>
-        <a href="códigos/descarganc.Rmd" download>View Code</a></p>
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Sentinel-2 Linear Discriminant Analysis (LDA)" data-es="Análisis Discriminante Lineal (LDA) Sentinel-2">Sentinel-2 Linear Discriminant Analysis (LDA)</h3>
+              <span class="lang-tag">GEE</span>
+            </div>
+            <p data-en="Applies LDA transformation on Sentinel-2 imagery with confusion matrix, overall accuracy, and Kappa index." data-es="Aplica transformación LDA en Sentinel-2 con matriz de confusión, exactitud global e índice Kappa.">Applies LDA transformation on Sentinel-2 imagery with confusion matrix, overall accuracy, and Kappa index.</p>
+          </div>
+          <a href="códigos/LDAgee.txt" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
 
-        <p><strong>Monthly Weather Station Extractor (Python / Colab Notebook):</strong> Downloads and extracts monthly meteorological station records into structured CSV tables.<br>
-        <a href="códigos/extraccionDatosMensaules (1).ipynb" download>View Code</a></p>
-
-        <p><strong>Climate Time-Series Imputation (R):</strong> Fills missing hydrometeorological records using linear interpolation, <code>VIM</code>, and <code>missForest</code>.<br>
-        <a href="códigos/completardatos.R" download>View Code</a></p>
-
-        <p><strong>Spatial Temperature Interpolation (R Markdown):</strong> Interpolates station temperature surfaces over a study region using <code>terra</code> with shaded relief overlays.<br>
-        <a href="códigos/interpolaciones.Rmd" download>View Code</a></p>
-
-        <p><strong>Walter–Lieth Climate Diagram (R):</strong> Generates ombrothermic climate diagrams from station time series using <code>climatol</code>.<br>
-        <a href="códigos/walter_lieth.R" download>View Code</a></p>
-
-        <p><strong>Köppen Climate Classification (R Markdown):</strong> Computes climate normals and Köppen classification for a watershed study area.<br>
-        <a href="códigos/2_Koppen.Rmd" download>View Code</a></p>
-
-        <p><strong>Watershed Delineation &amp; DEM Conditioning (R / Whitebox):</strong> Downloads DEMs and performs depression filling, single-cell pit removal, and least-cost breaching.<br>
-        <a href="códigos/3_Cuencas.Rmd" download>View Code</a></p>
-
-        <p><strong>Climate &amp; Rainfall Anomaly Analysis (R Markdown):</strong> Evaluates station-level, regional, and 24-hour maximum precipitation anomalies.<br>
-        <a href="códigos/4_Anomalias.Rmd" download>View Code</a></p>
-
-        <p><strong>Watershed Morphometric Parameters (R Markdown):</strong> Calculates drainage network and basin morphometric indices in km and km².<br>
-        <a href="códigos/5_Parametros.Rmd" download>View Code</a></p>
-
-        <p><strong>Potential Evapotranspiration — Thornthwaite (R Markdown):</strong> Computes monthly heat indices and corrected potential evapotranspiration (ETP).<br>
-        <a href="códigos/6_ETP.Rmd" download>View Code</a></p>
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="LiDAR Point Cloud Viewer — Xeri v2.0" data-es="Visor y Filtro de Nubes LiDAR — Xeri v2.0">LiDAR Point Cloud Viewer — Xeri v2.0</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Desktop GUI (laspy, tkinter, scipy) to visualize point clouds, filter herbaceous/shrub strata, and export ground meshes to PLY." data-es="Interfaz de escritorio (laspy, tkinter, scipy) para visualizar nubes de puntos, filtrar estratos herbáceo/arbustivo y exportar mallas PLY.">Desktop GUI (laspy, tkinter, scipy) to visualize point clouds, filter herbaceous/shrub strata, and export ground meshes to PLY.</p>
+          </div>
+          <a href="códigos/xeri2v0.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
       </div>
 
-      <h2 class="code-category">Data Automation &amp; Utilities</h2>
-      <div class="code-list">
-        <p><strong>Batch CSV Merger (Python):</strong> Merges all CSV files inside a folder into a single unified file.<br>
-        <a href="códigos/unircsvencarpeta.py" download>View Code</a></p>
+      <h3 class="code-category-title" data-en="Hydrology, Watersheds &amp; Climate Balance" data-es="Hidrología, Cuencas y Balance Climático">Hydrology, Watersheds &amp; Climate Balance</h3>
+      <div class="code-grid">
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="SCS Curve Number Surface Runoff" data-es="Escurrimiento Superficial (Número de Curva SCS)">SCS Curve Number Surface Runoff</h3>
+              <span class="lang-tag">PyQGIS</span>
+            </div>
+            <p data-en="Computes spatial surface runoff (Q) from precipitation and Curve Number rasters with initial abstraction condition." data-es="Calcula escurrimiento superficial espacial (Q) a partir de precipitación y Número de Curva con condición de abstracción inicial.">Computes spatial surface runoff (Q) from precipitation and Curve Number rasters with initial abstraction condition.</p>
+          </div>
+          <a href="códigos/escurrimiento_bh.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
 
-        <p><strong>INEGI DENUE API Query (R):</strong> Queries and parses economic unit records around geographic coordinates from INEGI's DENUE API (token placeholder included).<br>
-        <a href="códigos/apinegi.R" download>View Code</a></p>
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="SMN Weather Station Scraper" data-es="Descarga de Estaciones SMN">SMN Weather Station Scraper</h3>
+              <span class="lang-tag">R Markdown</span>
+            </div>
+            <p data-en="Scrapes and parses Mexican National Meteorological Service (SMN) station tables by state into CSV." data-es="Extrae y estructura tablas de estaciones del Servicio Meteorológico Nacional (SMN) por estado a CSV.">Scrapes and parses Mexican National Meteorological Service (SMN) station tables by state into CSV.</p>
+          </div>
+          <a href="códigos/descarganc.Rmd" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
 
-        <p><strong>Automated Directory Builder (R):</strong> Generates structured nested folder hierarchies for hydrometeorological workflows.<br>
-        <a href="códigos/crearcarpetas.R" download>View Code</a></p>
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Monthly Weather Station Extractor" data-es="Extractor de Datos Meteorológicos Mensuales">Monthly Weather Station Extractor</h3>
+              <span class="lang-tag">Colab / Py</span>
+            </div>
+            <p data-en="Downloads and extracts monthly meteorological station records into structured CSV tables." data-es="Descarga y extrae registros mensuales de estaciones meteorológicas a tablas CSV.">Downloads and extracts monthly meteorological station records into structured CSV tables.</p>
+          </div>
+          <a href="códigos/extraccionDatosMensaules (1).ipynb" download data-en="Download Notebook ↓" data-es="Descargar Notebook ↓">Download Notebook ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Climate Time-Series Imputation" data-es="Relleno de Series Climáticas">Climate Time-Series Imputation</h3>
+              <span class="lang-tag">R</span>
+            </div>
+            <p data-en="Completes missing hydrometeorological records using linear interpolation, VIM, and missForest." data-es="Completa registros hidrometeorológicos faltantes con interpolación lineal, VIM y missForest.">Completes missing hydrometeorological records using linear interpolation, VIM, and missForest.</p>
+          </div>
+          <a href="códigos/completardatos.R" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Spatial Temperature Interpolation" data-es="Interpolación Espacial de Temperatura">Spatial Temperature Interpolation</h3>
+              <span class="lang-tag">R Markdown</span>
+            </div>
+            <p data-en="Interpolates station temperature surfaces over a study region using terra with shaded relief overlays." data-es="Interpola superficies de temperatura a partir de estaciones usando terra sobre mapas de sombras.">Interpolates station temperature surfaces over a study region using terra with shaded relief overlays.</p>
+          </div>
+          <a href="códigos/interpolaciones.Rmd" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Walter–Lieth Climate Diagram" data-es="Diagrama Climático de Walter–Lieth">Walter–Lieth Climate Diagram</h3>
+              <span class="lang-tag">R</span>
+            </div>
+            <p data-en="Generates ombrothermic climate diagrams from station series using climatol." data-es="Genera diagramas ombrotérmicos climáticos a partir de series de estaciones con climatol.">Generates ombrothermic climate diagrams from station series using climatol.</p>
+          </div>
+          <a href="códigos/walter_lieth.R" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Köppen Climate Classification" data-es="Clasificación Climática de Köppen">Köppen Climate Classification</h3>
+              <span class="lang-tag">R Markdown</span>
+            </div>
+            <p data-en="Computes climate normals and Köppen classification for a watershed study area." data-es="Calcula normales climáticas y clasificación de Köppen para un área de estudio.">Computes climate normals and Köppen classification for a watershed study area.</p>
+          </div>
+          <a href="códigos/2_Koppen.Rmd" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Watershed Delineation &amp; DEM Conditioning" data-es="Delimitación de Cuencas y Preproceso DEM">Watershed Delineation &amp; DEM Conditioning</h3>
+              <span class="lang-tag">Whitebox / R</span>
+            </div>
+            <p data-en="Downloads DEMs and performs depression filling, single-cell pit removal, and least-cost breaching." data-es="Descarga MDE y aplica relleno de depresiones, corrección de pits y breach least-cost con Whitebox.">Downloads DEMs and performs depression filling, single-cell pit removal, and least-cost breaching.</p>
+          </div>
+          <a href="códigos/3_Cuencas.Rmd" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Climate &amp; Rainfall Anomaly Analysis" data-es="Prospección de Anomalías Climáticas">Climate &amp; Rainfall Anomaly Analysis</h3>
+              <span class="lang-tag">R Markdown</span>
+            </div>
+            <p data-en="Evaluates station-level, regional, and 24-hour maximum precipitation anomalies." data-es="Analiza anomalías de precipitación por estación, regionales y máximas en 24 horas.">Evaluates station-level, regional, and 24-hour maximum precipitation anomalies.</p>
+          </div>
+          <a href="códigos/4_Anomalias.Rmd" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Watershed Morphometric Parameters" data-es="Parámetros Morfométricos de Cuencas">Watershed Morphometric Parameters</h3>
+              <span class="lang-tag">R Markdown</span>
+            </div>
+            <p data-en="Calculates drainage network and basin morphometric indices in km and km²." data-es="Calcula parámetros de red de drenaje e índices morfométricos de cuenca en km y km².">Calculates drainage network and basin morphometric indices in km and km².</p>
+          </div>
+          <a href="códigos/5_Parametros.Rmd" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Potential Evapotranspiration (Thornthwaite)" data-es="Evapotranspiración Potencial (Thornthwaite)">Potential Evapotranspiration (Thornthwaite)</h3>
+              <span class="lang-tag">R Markdown</span>
+            </div>
+            <p data-en="Computes monthly heat indices and corrected potential evapotranspiration (ETP)." data-es="Calcula índices de calor mensual y evapotranspiración potencial (ETP) corregida.">Computes monthly heat indices and corrected potential evapotranspiration (ETP).</p>
+          </div>
+          <a href="códigos/6_ETP.Rmd" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+      </div>
+
+      <h3 class="code-category-title" data-en="Data Automation &amp; Utilities" data-es="Automatización de Datos y Utilidades">Data Automation &amp; Utilities</h3>
+      <div class="code-grid">
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Batch CSV Merger" data-es="Unión Masiva de Archivos CSV">Batch CSV Merger</h3>
+              <span class="lang-tag">Python</span>
+            </div>
+            <p data-en="Merges all CSV files inside a folder into a single unified file." data-es="Combina todos los archivos CSV de una carpeta en un solo archivo unificado.">Merges all CSV files inside a folder into a single unified file.</p>
+          </div>
+          <a href="códigos/unircsvencarpeta.py" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="INEGI DENUE API Query" data-es="Consulta API DENUE del INEGI">INEGI DENUE API Query</h3>
+              <span class="lang-tag">R</span>
+            </div>
+            <p data-en="Queries and parses economic unit records around coordinates from INEGI's DENUE API (token placeholder included)." data-es="Consulta y mapea unidades económicas alrededor de coordenadas vía API DENUE de INEGI (con marcador de token).">Queries and parses economic unit records around coordinates from INEGI's DENUE API (token placeholder included).</p>
+          </div>
+          <a href="códigos/apinegi.R" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
+
+        <div class="code-card">
+          <div>
+            <div class="code-card-top">
+              <h3 data-en="Automated Directory Builder" data-es="Creador Automático de Carpetas">Automated Directory Builder</h3>
+              <span class="lang-tag">R</span>
+            </div>
+            <p data-en="Generates structured nested folder hierarchies for hydrometeorological workflows." data-es="Genera estructuras jerárquicas de carpetas para flujos hidrometeorológicos.">Generates structured nested folder hierarchies for hydrometeorological workflows.</p>
+          </div>
+          <a href="códigos/crearcarpetas.R" download data-en="Download Script ↓" data-es="Descargar Script ↓">Download Script ↓</a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <footer>
-    <p>&copy; Contact (Whatsapp): +52 5536366287. mcerickmendoza23@gmail.com.</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <div>
+          <strong style="color:#fff;">M.S. Erick Eduardo Mendoza Ruiz</strong><br>
+          <span style="font-size:0.8rem;" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener">📱 +52 5536366287</a>
+        <a href="mailto:mcerickmendoza23@gmail.com">✉️ mcerickmendoza23@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Erick Eduardo Mendoza Ruiz</span>
+      <span data-en="Open geospatial &amp; forestry scripts" data-es="Scripts abiertos de geomática y ciencias forestales">Open geospatial &amp; forestry scripts</span>
+    </div>
   </footer>
 
+  <script src="js/main.js"></script>
 </body>
 </html>

@@ -4,197 +4,298 @@
   <link rel="icon" href="fotos/logo.PNG" type="image/PNG">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects EEMR </title>
+  <title>Research &amp; Development — Erick Mendoza</title>
   <link rel="stylesheet" href="css/style.css">
-
-
 </head>
-<body>
-  <header>
-    <img src="fotos/logo.PNG" alt="Logo" class="imagen-derecha">
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="formacion.html">Formation</a></li>
-        <li><a href="proyectos.html">Projects</a></li>
-        <li><a href="otros.html">Misc</a></li>
-      </ul>
-    </nav>
+<body data-title-en="Research &amp; Development — Erick Mendoza" data-title-es="Investigación y Desarrollo — Erick Mendoza">
 
-
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <span class="brand-text">
+          <span class="brand-name">Erick E. Mendoza Ruiz</span>
+          <span class="brand-sub" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-en="Home" data-es="Inicio">Home</a></li>
+          <li><a href="pr.html" data-en="Consultancy" data-es="Consultoría">Consultancy</a></li>
+          <li><a href="acad.html" class="active" data-en="Research" data-es="Investigación">Research</a></li>
+          <li><a href="proyectos.html" data-en="Projects" data-es="Proyectos">Projects</a></li>
+          <li><a href="formacion.html" data-en="Formation" data-es="Formación">Formation</a></li>
+          <li><a href="otros.html" data-en="Code &amp; Misc" data-es="Códigos">Code &amp; Misc</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+        </div>
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-nav-cta" data-en="Contact" data-es="Cotizar">Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-        <h1>Angular Sampling with Point Clouds</h1>
-<p>
-  I am currently developing technology to integrate <strong>TLS (Terrestrial Laser Scanning) point clouds with Relascopy</strong>. 
-  If the research hypothesis proves successful, this method would enable the extraction of structural forest data 
-  for an entire hectare from a <strong>single sampling point</strong>.
-</p>
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <span class="eyebrow" data-en="Research &amp; Publications" data-es="Investigación y Publicaciones">Research &amp; Publications</span>
+      <h1 data-en="Scientific Research, Theses &amp; Recognitions" data-es="Investigación Científica, Tesis y Reconocimientos">Scientific Research, Theses &amp; Recognitions</h1>
+      <p data-en="International LiDAR research (CentroGeo &amp; CZU Prague), peer-reviewed journal papers, theses, and conference recognitions."
+         data-es="Investigación internacional en LiDAR (CentroGeo y CZU Praga), artículos arbitrados, tesis y constancias académicas.">
+        International LiDAR research (CentroGeo &amp; CZU Prague), peer-reviewed journal papers, theses, and conference recognitions.
+      </p>
+    </div>
+  </section>
 
-<p>
-  My work at <strong>CentroGeo</strong> is independent and self-managed, allowing me to maintain immediate 
-  availability for external consultancy, geospatial software development, and <strong>LiDAR data processing</strong>. 
-  This is a <strong>cutting-edge international research project</strong> conducted in collaboration between 
-  <strong>CZU</strong> (Czech University of Life Sciences Prague, Faculty of Forestry and Wood Sciences) and <strong>CentroGeo</strong>.
-</p>
-     
+  <main class="container">
 
-  <div class="galler">
-    <div class="image-container">
-      <img src="fotos/czu11.jpeg" alt="pr51">
-      <p class="image-caption">CZU</p>
-    </div>
-    <div class="image-container">
-      <img src="fotos/quetz.jpg" alt="pr61">
-      <p class="image-caption">Quetzalipanecayocatl (Weltmuseum Wien)</p>
-    </div>
-    <div class="image-container">
-      <img src="fotos/cprin.png" alt="pr71">
-      <p class="image-caption"> Early software development stages</p>
-    </div>
-    <div class="image-container">
-      <img src="fotos/lr2027.gif" alt="pr71">
-      <p class="image-caption"> Software visualizer</p>
+    <!-- 1. LIDAR RELASKOP -->
+    <article class="content-card">
+      <span class="meta-pill" data-en="Active Research · CentroGeo &amp; CZU Prague" data-es="Investigación Activa · CentroGeo y CZU Praga">Active Research · CentroGeo &amp; CZU Prague</span>
+      <h2 data-en="Angular Sampling with Point Clouds" data-es="Muestreo Angular con Nubes de Puntos">Angular Sampling with Point Clouds</h2>
+      <p data-en="I am currently developing technology to integrate <strong>TLS (Terrestrial Laser Scanning) point clouds with Relascopy</strong>. If the research hypothesis proves successful, this method enables extracting structural forest data for an entire hectare from a <strong>single sampling point</strong>."
+         data-es="Actualmente desarrollo tecnología para integrar <strong>nubes de puntos TLS (Escáner Láser Terrestre) con la Relascopía</strong>. Este método busca extraer datos estructurales completos de una hectárea forestal a partir de un <strong>solo punto de muestreo</strong>.">
+        I am currently developing technology to integrate <strong>TLS (Terrestrial Laser Scanning) point clouds with Relascopy</strong>. If the research hypothesis proves successful, this method enables extracting structural forest data for an entire hectare from a <strong>single sampling point</strong>.
+      </p>
+      <p data-en="My work at <strong>CentroGeo</strong> is independent and self-managed, allowing me to maintain immediate availability for external consultancy, geospatial software development, and <strong>LiDAR data processing</strong>. This is a <strong>cutting-edge international research project</strong> conducted in collaboration between <strong>CZU</strong> (Czech University of Life Sciences Prague, Faculty of Forestry and Wood Sciences) and <strong>CentroGeo</strong>."
+         data-es="Mi labor en <strong>CentroGeo</strong> es independiente y autogestionada, lo que me permite mantener disponibilidad inmediata para consultoría externa, desarrollo de software geoespacial y <strong>procesamiento de datos LiDAR</strong>. Este proyecto internacional de frontera se realiza en colaboración entre <strong>CZU</strong> (Universidad Checa de Ciencias de la Vida de Praga) y <strong>CentroGeo</strong>.">
+        My work at <strong>CentroGeo</strong> is independent and self-managed, allowing me to maintain immediate availability for external consultancy, geospatial software development, and <strong>LiDAR data processing</strong>. This is a <strong>cutting-edge international research project</strong> conducted in collaboration between <strong>CZU</strong> (Czech University of Life Sciences Prague, Faculty of Forestry and Wood Sciences) and <strong>CentroGeo</strong>.
+      </p>
+
+      <div class="photo-grid">
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/czu11.jpeg" alt="CZU Faculty of Forestry">
+          <div class="photo-caption">CZU</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/quetz.jpg" alt="Quetzalipanecayocatl">
+          <div class="photo-caption">Quetzalipanecayocatl (Weltmuseum Wien)</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/cprin.png" alt="LR2027v0 console">
+          <div class="photo-caption" data-en="Software console (LR2027v0)" data-es="Consola del software (LR2027v0)">Software console (LR2027v0)</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/lr2027.gif" alt="Software 3D visualizer">
+          <div class="photo-caption" data-en="Software 3D visualizer" data-es="Visualizador 3D del software">Software 3D visualizer</div>
+        </div>
       </div>
-  </div>
+    </article>
 
-  <hr>
-    
-<h1>Landscape Dynamics of Sierra de Guadalupe, Valley of Mexico</h1>
+    <!-- 2. MASTER THESIS -->
+    <article class="content-card">
+      <span class="meta-pill" data-en="M.Sc. Thesis &amp; Journal Articles · UACh" data-es="Tesis de Maestría y Artículos · UACh">M.Sc. Thesis &amp; Journal Articles · UACh</span>
+      <h2 data-en="Landscape Dynamics of Sierra de Guadalupe, Valley of Mexico" data-es="Dinámica del Paisaje de la Sierra de Guadalupe, Valle de México">Landscape Dynamics of Sierra de Guadalupe, Valley of Mexico</h2>
+      <p data-en="This Master's thesis explores the <strong>Landscape Ecology</strong> epistemological framework, a peer-reviewed study on <strong>Land Use and Vegetation Cover Change (LULC)</strong> using landscape metrics (1994–2019), and a peer-reviewed paper on <strong>Fire Regimes</strong> (2013–2021). Both resulting articles are published in scientific journals."
+         data-es="Esta tesis de maestría aborda el marco epistemológico de la <strong>Ecología del Paisaje</strong>, un artículo arbitrado sobre <strong>Cambio de Uso de Suelo y Cobertura Vegetal (1994–2019)</strong> mediante métricas del paisaje y un artículo sobre <strong>Regímenes de Fuego (2013–2021)</strong>, ambos publicados en revistas científicas.">
+        This Master's thesis explores the <strong>Landscape Ecology</strong> epistemological framework, a peer-reviewed study on <strong>Land Use and Vegetation Cover Change (LULC)</strong> using landscape metrics (1994–2019), and a peer-reviewed paper on <strong>Fire Regimes</strong> (2013–2021). Both resulting articles are published in scientific journals.
+      </p>
 
-<p>
-  This Master’s thesis is divided into three main sections. The introduction provides an 
-  exploration of the <strong>Landscape Ecology</strong> epistemological framework applied 
-  to the research. The second section is a peer-reviewed article on <strong>Land Use and 
-  Vegetation Cover Change (LULC)</strong>, utilizing landscape metrics analysis for the 
-  1994–2019 period. The third section is a research paper on <strong>Fire Regimes</strong> 
-  between 2013 and 2021. Both articles resulting from this work have been published in 
-  scientific journals.
-</p>
-    
-    <p><a href="https://revistas.unsm.edu.pe/index.php/reacae/article/view/917/1451">Acercamiento al régimen de fuego de la Sierra de Guadalupe (2013-2021)</a>
-    </p>
+      <div class="link-list">
+        <div class="doc-link-item">
+          <span class="doc-text"><strong>Revista Amazónica (REACAE):</strong> Acercamiento al régimen de fuego de la Sierra de Guadalupe (2013–2021)</span>
+          <a href="https://revistas.unsm.edu.pe/index.php/reacae/article/view/917/1451" target="_blank" rel="noopener" class="doc-btn" data-en="Read Paper ↗" data-es="Ver Artículo ↗">Read Paper ↗</a>
+        </div>
+        <div class="doc-link-item">
+          <span class="doc-text"><strong>Investigaciones Geográficas (UNAM):</strong> Trayectoria de la cubierta vegetal de la Sierra de Guadalupe, Valle de México (1994–2019)</span>
+          <a href="https://www.investigacionesgeograficas.unam.mx/index.php/rig/article/view/60784" target="_blank" rel="noopener" class="doc-btn" data-en="Read Paper ↗" data-es="Ver Artículo ↗">Read Paper ↗</a>
+        </div>
+        <div class="doc-link-item">
+          <span class="doc-text"><strong>Repositorio Chapingo:</strong> Dinámica del paisaje de la Sierra de Guadalupe, Valle de México (M.Sc. Thesis)</span>
+          <a href="https://repositorio.chapingo.edu.mx/server/api/core/bitstreams/7ad9ad05-1d3f-416e-adc1-dfe715750021/content" target="_blank" rel="noopener" class="doc-btn" data-en="View Thesis ↗" data-es="Ver Tesis ↗">View Thesis ↗</a>
+        </div>
+      </div>
 
-    <p><a href="https://www.investigacionesgeograficas.unam.mx/index.php/rig/article/view/60784">Trayectoria de la cubierta vegetal de la Sierra de Guadalupe, Valle de México (1994-2019)</a>
-    </p>
+      <div class="photo-grid">
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/tm1.jpg" alt="Forest grove comparison">
+          <div class="photo-caption" data-en="Forest Grove Comparison (1994–2019)" data-es="Comparación de Arbolado (1994–2019)">Forest Grove Comparison (1994–2019)</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/tm2.jpg" alt="Forest fire records">
+          <div class="photo-caption" data-en="Forest Fire Records (2013–2021)" data-es="Registros de Incendios Forestales (2013–2021)">Forest Fire Records (2013–2021)</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/tm3.jpg" alt="Micro-basins">
+          <div class="photo-caption" data-en="Micro-basins of Sierra de Guadalupe" data-es="Microcuencas de la Sierra de Guadalupe">Micro-basins of Sierra de Guadalupe</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/tm4.jpg" alt="Location Valley of Mexico">
+          <div class="photo-caption" data-en="Location within the Valley of Mexico" data-es="Ubicación en el Valle de México">Location within the Valley of Mexico</div>
+        </div>
+      </div>
+    </article>
 
-    <p><a href="https://repositorio.chapingo.edu.mx/server/api/core/bitstreams/7ad9ad05-1d3f-416e-adc1-dfe715750021/content">Dinámica del paisaje de la Sierra de Guadalupe, Valle de México</a>
-    </p>
+    <!-- 3. B.S. THESIS -->
+    <article class="content-card">
+      <span class="meta-pill" data-en="B.S. Thesis · Forest Engineering" data-es="Tesis de Licenciatura · Ing. Forestal">B.S. Thesis · Forest Engineering</span>
+      <h2 data-en="Forest-Hydrological and Urban Water Balance of the La Armella Basin, Sierra de Guadalupe" data-es="Balance Hídrico Forestal y Urbano de la Microcuenca La Armella, Sierra de Guadalupe">Forest-Hydrological and Urban Water Balance of the La Armella Basin, Sierra de Guadalupe</h2>
+      <p data-en="This undergraduate thesis provides a quantitative analysis of <strong>urban marginalization</strong>, <strong>hydrological water balance</strong>, <strong>potential groundwater recharge zones</strong>, and <strong>potential soil water erosion</strong> within the La Armella micro-basin, Sierra de Guadalupe."
+         data-es="Esta tesis de licenciatura realiza un análisis cuantitativo de <strong>marginación urbana</strong>, <strong>balance hídrico</strong>, <strong>zonas potenciales de recarga de acuíferos</strong> y <strong>erosión hídrica potencial</strong> en la microcuenca La Armella, Sierra de Guadalupe.">
+        This undergraduate thesis provides a quantitative analysis of <strong>urban marginalization</strong>, <strong>hydrological water balance</strong>, <strong>potential groundwater recharge zones</strong>, and <strong>potential soil water erosion</strong> within the La Armella micro-basin, Sierra de Guadalupe.
+      </p>
 
+      <div class="link-list">
+        <div class="doc-link-item">
+          <span class="doc-text" data-en="<strong>Full Undergraduate Thesis (PDF):</strong> La Armella Micro-basin Water Balance" data-es="<strong>Tesis Completa (PDF):</strong> Balance Hídrico Microcuenca La Armella"><strong>Full Undergraduate Thesis (PDF):</strong> La Armella Micro-basin Water Balance</span>
+          <a href="fotos/documento.pdf" download class="doc-btn" data-en="Download PDF" data-es="Descargar PDF">Download PDF</a>
+        </div>
+      </div>
 
-<div class="galler">
-  <div class="image-container">
-    <img src="fotos/tm1.jpg" alt="pr5">
-    <p class="image-caption">Forest Grove Comparison (1994–2019)</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/tm2.jpg" alt="pr6">
-    <p class="image-caption">Forest Fire Records (2013–2021)</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/tm3.jpg" alt="pr7">
-    <p class="image-caption">Micro-basins of Sierra de Guadalupe</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/tm4.jpg" alt="pr7">
-    <p class="image-caption">Location of Sierra de Guadalupe within the Valley of Mexico</p>
-  </div>
-</div>
+      <div class="photo-grid">
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/t1.jpg" alt="Groundwater recharge zones">
+          <div class="photo-caption" data-en="Potential Groundwater Recharge Zones" data-es="Zonas Potenciales de Recarga">Potential Groundwater Recharge Zones</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/t2.jpg" alt="Soil erosion analysis">
+          <div class="photo-caption" data-en="Potential Soil Erosion Analysis" data-es="Análisis de Erosión Hídrica Potencial">Potential Soil Erosion Analysis</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/t3.jpg" alt="Aspect analysis">
+          <div class="photo-caption" data-en="Aspect Analysis — La Armella" data-es="Análisis de Exposición — La Armella">Aspect Analysis — La Armella</div>
+        </div>
+        <div class="photo-tile ratio-4-3">
+          <img src="fotos/t4.jpg" alt="Sierra de Guadalupe location">
+          <div class="photo-caption" data-en="Sierra de Guadalupe: Valley of Mexico" data-es="Sierra de Guadalupe: Valle de México">Sierra de Guadalupe: Valley of Mexico</div>
+        </div>
+      </div>
+    </article>
 
-  <hr>
+    <!-- 4. CERTIFICATES & RECOGNITIONS -->
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-eyebrow" data-en="Verified Credentials" data-es="Constancias y Acreditaciones">Verified Credentials</span>
+        <h2 data-en="Conference Presentations, Certifications &amp; Recognitions" data-es="Ponencias, Certificaciones y Reconocimientos">Conference Presentations, Certifications &amp; Recognitions</h2>
+      </div>
 
-<h1>Forest-Hydrological and Urban Water Balance of the La Armella Basin, Sierra de Guadalupe, Mexico City</h1>
+      <div class="link-list">
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>UAM Xochimilco — External Reviewer (Dec 2025):</strong> External reviewer at the 1st Research Colloquium of the Master's in Sustainable Societies — <em>Community Forest Management in Sierra de Guadalupe (2019–2025)</em>."
+                data-es="<strong>UAM Xochimilco — Lector Externo (Dic 2025):</strong> Lector externo en el 1er Coloquio de la Maestría en Sociedades Sustentables — <em>Manejo Forestal Comunitario en la Sierra de Guadalupe (2019–2025)</em>.">
+            <strong>UAM Xochimilco — External Reviewer (Dec 2025):</strong> External reviewer at the 1st Research Colloquium of the Master's in Sustainable Societies — <em>Community Forest Management in Sierra de Guadalupe (2019–2025)</em>.
+          </span>
+          <a href="fotos/p8.png" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-<p>
-  This undergraduate thesis provides a quantitative analysis of <strong>urban marginalization</strong>, 
-  <strong>hydrological water balance</strong>, <strong>potential groundwater recharge zones</strong>, 
-  and <strong>potential soil water erosion</strong> within the La Armella micro-basin, Sierra de Guadalupe.
-</p>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>6th International Environmental Congress &quot;Un Solo Planeta&quot; (IPN, 2025):</strong> Co-author and oral presentation — <em>Assessment and Characterization of Mistletoe Infestation in Urban Park Trees in Mexico City</em>."
+                data-es="<strong>6° Congreso Internacional de Medio Ambiente &quot;Un Solo Planeta&quot; (IPN, 2025):</strong> Ponencia presencial — <em>Evaluación y caracterización de la plaga de muérdago en parques urbanos de la CDMX</em>.">
+            <strong>6th International Environmental Congress "Un Solo Planeta" (IPN, 2025):</strong> Co-author and oral presentation — <em>Assessment and Characterization of Mistletoe Infestation in Urban Park Trees in Mexico City</em>.
+          </span>
+          <a href="fotos/p10.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-  <a href="fotos/documento.pdf" download>Download PDF</a>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>Introduction to Geospatial Data Use &amp; Representation (CentroGeo, Jul 2024):</strong> Completion of online specialization course."
+                data-es="<strong>Introducción al Uso y Representación de Información Geoespacial (CentroGeo, Jul 2024):</strong> Constancia de curso en línea.">
+            <strong>Introduction to Geospatial Data Use &amp; Representation (CentroGeo, Jul 2024):</strong> Completion of online specialization course.
+          </span>
+          <a href="fotos/p11.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-  <div class="galler">
-  <div class="image-container">
-    <img src="fotos/t1.jpg" alt="pr8">
-    <p class="image-caption">Potential Groundwater Recharge Zones</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/t2.jpg" alt="pr9">
-    <p class="image-caption">Potential Soil Erosion Analysis</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/t3.jpg" alt="pr10">
-    <p class="image-caption">Aspect Analysis of the La Armella Micro-basin</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/t4.jpg" alt="pr11">
-    <p class="image-caption">Sierra de Guadalupe: Location within the Valley of Mexico</p>
-  </div>
-</div>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>Permanent Fire Management Seminar (Reforestamos México / PAOT Guanajuato, Nov 2023):</strong> 8-hour Fire Management Seminar."
+                data-es="<strong>Seminario Permanente de Manejo del Fuego (Reforestamos México / PAOT Guanajuato, Nov 2023):</strong> Reconocimiento de 8 horas.">
+            <strong>Permanent Fire Management Seminar (Reforestamos México / PAOT Guanajuato, Nov 2023):</strong> 8-hour Fire Management Seminar.
+          </span>
+          <a href="fotos/p12.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-  <hr>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>TOEFL English Proficiency Certification (UACh, Jun 2023):</strong> Official graduate language accreditation (507 global score)."
+                data-es="<strong>Acreditación TOEFL de Inglés (UACh, Jun 2023):</strong> Constancia oficial de posgrado (507 puntos global).">
+            <strong>TOEFL English Proficiency Certification (UACh, Jun 2023):</strong> Official graduate language accreditation (507 global score).
+          </span>
+          <a href="fotos/p14.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-<h1>Conference Presentations, Certifications & Recognitions</h1>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>Basic Wildland Fire Prevention &amp; Combat Training (UACh, Mar 2023):</strong> 10-hour theoretical-practical training by the Chapingo Fire Management Brigade."
+                data-es="<strong>Curso Básico de Prevención y Combate de Incendios Forestales (UACh, Mar 2023):</strong> Curso teórico-práctico de 10 h por la Brigada de Manejo del Fuego Chapingo.">
+            <strong>Basic Wildland Fire Prevention &amp; Combat Training (UACh, Mar 2023):</strong> 10-hour theoretical-practical training by the Chapingo Fire Management Brigade.
+          </span>
+          <a href="fotos/p13.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-<p>
-  <strong>UAM Xochimilco — External Reviewer (December 2025):</strong> External reviewer at the 1st Research Colloquium of the Master's in Sustainable Societies for the study "Community Forest Management in Sierra de Guadalupe (2019–2025) for Sustainability, Mexico City."
-  <br><a href="fotos/p8.png" download>Download Certificate</a>
-</p>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>Bioscience Congress:</strong> Thinning and sanitation of white cedars (<em>Cupressus lusitanica</em>) in Sierra de Guadalupe."
+                data-es="<strong>Congreso Biociencia:</strong> Aclareo y saneamiento de cedros blancos (<em>Cupressus lusitanica</em>) en la Sierra de Guadalupe.">
+            <strong>Bioscience Congress:</strong> Thinning and sanitation of white cedars (<em>Cupressus lusitanica</em>) in Sierra de Guadalupe.
+          </span>
+          <a href="fotos/p1.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-<p>
-  <strong>6th International Environmental Congress "Un Solo Planeta" (IPN, 2025):</strong> Co-author and oral presentation "Assessment and Characterization of Mistletoe Infestation in Urban Park Trees in Mexico City."
-  <br><a href="fotos/p10.pdf" download>Download Certificate</a>
-</p>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>International Congress of Agronomic Sciences (CINCA):</strong> Landscape changes in Sierra de Guadalupe, Mexico City."
+                data-es="<strong>Congreso Internacional de Ciencias Agronómicas (CINCA):</strong> Cambio en el paisaje de la Sierra de Guadalupe, CDMX.">
+            <strong>International Congress of Agronomic Sciences (CINCA):</strong> Landscape changes in Sierra de Guadalupe, Mexico City.
+          </span>
+          <a href="fotos/p2.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-<p>
-  <strong>Introduction to Geospatial Data Use and Representation (CentroGeo, July 2024):</strong> Completion of the online specialization course offered by CentroGeo.
-  <br><a href="fotos/p11.pdf" download>Download Certificate</a>
-</p>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>First National Congress on Ecosystem Conservation Strategies:</strong> Management program proposals for Sierra de Guadalupe."
+                data-es="<strong>Primer Congreso Nacional de Estrategias de Conservación de Ecosistemas:</strong> Propuestas para el programa de manejo de la Sierra de Guadalupe.">
+            <strong>First National Congress on Ecosystem Conservation Strategies:</strong> Management program proposals for Sierra de Guadalupe.
+          </span>
+          <a href="fotos/p3.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-<p>
-  <strong>Permanent Fire Management Seminar (Reforestamos México / PAOT Guanajuato, November 2023):</strong> Completion of the 8-hour online Fire Management Seminar (Seminario de Manejo del Fuego 2023).
-  <br><a href="fotos/p12.pdf" download>Download Certificate</a>
-</p>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>UACM Cuautepec (Guest Lecture):</strong> Hydrological balance of the La Armella basin, Sierra de Guadalupe."
+                data-es="<strong>UACM Cuautepec (Ponencia Invitada):</strong> Balance hídrico de la microcuenca La Armella, Sierra de Guadalupe.">
+            <strong>UACM Cuautepec (Guest Lecture):</strong> Hydrological balance of the La Armella basin, Sierra de Guadalupe.
+          </span>
+          <a href="fotos/p4.pdf" download class="doc-btn" data-en="Download" data-es="Descargar">Download</a>
+        </div>
 
-<p>
-  <strong>TOEFL English Proficiency Certification (UACh, June 2023):</strong> Official graduate language accreditation with a global TOEFL score of 507 points (Universidad Autónoma Chapingo).
-  <br><a href="fotos/p14.pdf" download>Download Certificate</a>
-</p>
+        <div class="doc-link-item">
+          <span class="doc-text"
+                data-en="<strong>Conexiones Cuautepec Magazine (Issue 5):</strong> &quot;How much water is there in Cuautepec?&quot;"
+                data-es="<strong>Revista Conexiones Cuautepec (Núm. 5):</strong> &quot;¿Cuánta agua hay en Cuautepec?&quot;">
+            <strong>Conexiones Cuautepec Magazine (Issue 5):</strong> "How much water is there in Cuautepec?"
+          </span>
+          <a href="fotos/p5.pdf" download class="doc-btn" data-en="Download Magazine" data-es="Descargar Revista">Download Magazine</a>
+        </div>
+      </div>
+    </section>
 
-<p>
-  <strong>Basic Wildland Fire Prevention and Combat Training (UACh, March 2023):</strong> Theoretical-practical 10-hour training course by the Chapingo Fire Management Brigade (División de Ciencias Forestales, Universidad Autónoma Chapingo).
-  <br><a href="fotos/p13.pdf" download>Download Certificate</a>
-</p>
-
-<p>
-  <strong>Bioscience Congress:</strong> Thinning and sanitation of white cedars (Cupressus lusitanica) in Sierra de Guadalupe.
-  <br><a href="fotos/p1.pdf" download>Download Certificate</a>
-</p>
-
-<p>
-  <strong>International Congress of Agronomic Sciences:</strong> Landscape changes in Sierra de Guadalupe, Mexico City.
-  <br><a href="fotos/p2.pdf" download>Download Certificate</a>
-</p>
-
-<p>
-  <strong>First National Congress on Ecosystem Conservation Strategies:</strong> Management program proposals for Sierra de Guadalupe.
-  <br><a href="fotos/p3.pdf" download>Download Certificate</a>
-</p>
-
-<p>
-  <strong>UACM Cuautepec (Guest Lecture):</strong> Hydrological balance of the La Armella basin, Sierra de Guadalupe.
-  <br><a href="fotos/p4.pdf" download>Download Certificate</a>
-</p>
-
-<p>
-  <strong>Conexiones Cuautepec Magazine:</strong> "How much water is there in Cuautepec?"
-  <br><a href="fotos/p5.pdf" download>Download Magazine</a>
-</p>
   </main>
-  <footer>
-    <p>&copy; Contact (Whatsapp):+52 5536366287. mcerickmendoza23@gmail.com.</p>
-  </footer>
-</body>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <div>
+          <strong style="color:#fff;">M.S. Erick Eduardo Mendoza Ruiz</strong><br>
+          <span style="font-size:0.8rem;" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener">📱 +52 5536366287</a>
+        <a href="mailto:mcerickmendoza23@gmail.com">✉️ mcerickmendoza23@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Erick Eduardo Mendoza Ruiz</span>
+      <span data-en="Click any gallery photo to enlarge" data-es="Haz clic en cualquier fotografía para ampliarla">Click any gallery photo to enlarge</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
 </html>

@@ -4,150 +4,206 @@
   <link rel="icon" href="fotos/logo.PNG" type="image/PNG">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Works EEMR </title>
+  <title>Consultancy &amp; Works — Erick Mendoza</title>
   <link rel="stylesheet" href="css/style.css">
-
-
 </head>
-<body>
-  <header>
-    <img src="fotos/logo.PNG" alt="Logo" class="imagen-derecha">
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="formacion.html">Formation</a></li>
-        <li><a href="proyectos.html">Projects</a></li>
-        <li><a href="otros.html">Misc</a></li>
-      </ul>
-    </nav>
+<body data-title-en="Consultancy &amp; Works — Erick Mendoza" data-title-es="Consultoría y Experiencia — Erick Mendoza">
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <span class="brand-text">
+          <span class="brand-name">Erick E. Mendoza Ruiz</span>
+          <span class="brand-sub" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-en="Home" data-es="Inicio">Home</a></li>
+          <li><a href="pr.html" class="active" data-en="Consultancy" data-es="Consultoría">Consultancy</a></li>
+          <li><a href="acad.html" data-en="Research" data-es="Investigación">Research</a></li>
+          <li><a href="proyectos.html" data-en="Projects" data-es="Proyectos">Projects</a></li>
+          <li><a href="formacion.html" data-en="Formation" data-es="Formación">Formation</a></li>
+          <li><a href="otros.html" data-en="Code &amp; Misc" data-es="Códigos">Code &amp; Misc</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+        </div>
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-nav-cta" data-en="Contact" data-es="Cotizar">Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-<h1>Independent Consultancy (Since 2019)</h1>
-<p>
-  My continuous formal education has enabled me to provide specialized external consultancy
-  for organizations such as <strong>CAMDES, AARENAZA, and GDT Ambiental</strong>. I have been responsible
-  for generating geospatial data products to support <strong>strategic decision-making</strong>.
-  Key deliverables and technical projects include:
-</p>
-<ul class="consultancy-list">
-  <li><strong>Remote Sensing</strong> land-use classification</li>
-  <li>Soil loss estimation (water and wind erosion)</li>
-  <li>Identification of potential groundwater recharge zones</li>
-  <li><strong>Markov Chain</strong> projections</li>
-  <li>Development of <strong>Environmental Impact Statements (EIS)</strong></li>
-  <li>Development of <strong>MISSE</strong></li>
-  <li>Land Suitability Maps</li>
-  <li>Technical land-use change reports (MIA, ETJ, CUSTF, and land-use planning)</li>
-  <li><strong>Industrial Emergency Plans</strong></li>
-  <li>Soil heavy metal plume modeling</li>
-  <li>Contaminated soil disposal prescriptions</li>
-  <li><strong>Bioremediation</strong> strategies</li>
-</ul>
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <span class="eyebrow" data-en="Professional Experience" data-es="Experiencia Profesional">Professional Experience</span>
+      <h1 data-en="Environmental &amp; Forestry Consultancy" data-es="Consultoría Ambiental y Forestal">Environmental &amp; Forestry Consultancy</h1>
+      <p data-en="Technical deliverables, regulatory studies, spatial modeling, and field operations for private firms and public institutions."
+         data-es="Entregables técnicos, estudios regulatorios, modelado espacial y operaciones en campo para consultoras privadas e instituciones públicas.">
+        Technical deliverables, regulatory studies, spatial modeling, and field operations for private firms and public institutions.
+      </p>
+    </div>
+  </section>
 
-<div class="galler">
-  <div class="image-container">
-    <img src="fotos/maquetajun21.jpg" alt="pr1">
-    <p class="image-caption">Aspecto del terreno sin suelo contaminado con metales pesados </p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/pcontamina.jpg" alt="pr2">
-    <p class="image-caption">Pluma de contaminación de suelo contaminado con plomo y vanadio</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/huellaurb.gif" alt="pr3">
-    <p class="image-caption">Crecimiento de huella urbana Zona Metropolitana del Valle de México (basado en teledetección) </p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/eups.jpg" style="width: 100%; height: auto;" alt="pr4">
-    <p class="image-caption">Pérdida de suelo por erosión hídrica</p>
+  <main class="container">
+
+    <!-- 1. INDEPENDENT CONSULTANCY -->
+    <article class="content-card">
+      <span class="meta-pill" data-en="Since 2019 · Independent Consultant" data-es="Desde 2019 · Consultor Independiente">Since 2019 · Independent Consultant</span>
+      <h2 data-en="Independent Consultancy" data-es="Consultoría Independiente">Independent Consultancy</h2>
+      <p data-en="My continuous formal education has enabled me to provide specialized external consultancy for organizations such as <strong>CAMDES, AARENAZA, and GDT Ambiental</strong>. I generate geospatial data products to support <strong>strategic decision-making</strong>. Key deliverables and technical projects include:"
+         data-es="Mi formación continua me ha permitido brindar consultoría externa especializada a organizaciones como <strong>CAMDES, AARENAZA y GDT Ambiental</strong>, generando productos geoespaciales para la <strong>toma de decisiones estratégicas</strong>. Entre los principales entregables y proyectos técnicos destacan:">
+        My continuous formal education has enabled me to provide specialized external consultancy for organizations such as <strong>CAMDES, AARENAZA, and GDT Ambiental</strong>. I generate geospatial data products to support <strong>strategic decision-making</strong>. Key deliverables and technical projects include:
+      </p>
+
+      <ul class="deliverables-grid">
+        <li data-en="<strong>Remote Sensing</strong> land-use classification" data-es="Clasificación de uso de suelo por <strong>Teledetección</strong>"><strong>Remote Sensing</strong> land-use classification</li>
+        <li data-en="Soil loss estimation (water and wind erosion)" data-es="Estimación de pérdida de suelo (erosión hídrica y eólica)">Soil loss estimation (water and wind erosion)</li>
+        <li data-en="Identification of potential groundwater recharge zones" data-es="Identificación de zonas potenciales de recarga de acuíferos">Identification of potential groundwater recharge zones</li>
+        <li data-en="<strong>Markov Chain</strong> land-use projections" data-es="Proyecciones con <strong>Cadenas de Markov</strong>"><strong>Markov Chain</strong> land-use projections</li>
+        <li data-en="Development of <strong>Environmental Impact Statements (EIS / MIA)</strong>" data-es="Elaboración de <strong>Manifiestos de Impacto Ambiental (MIA)</strong>">Development of <strong>Environmental Impact Statements (EIS / MIA)</strong></li>
+        <li data-en="Development of <strong>MISSE</strong>" data-es="Elaboración de <strong>MISSE</strong>">Development of <strong>MISSE</strong></li>
+        <li data-en="Land Suitability Maps" data-es="Mapas de Aptitud Territorial">Land Suitability Maps</li>
+        <li data-en="Technical land-use change reports (MIA, ETJ, CUSTF, and land-use planning)" data-es="Estudios técnicos de cambio de uso de suelo (MIA, ETJ, CUSTF y ordenamiento territorial)">Technical land-use change reports (MIA, ETJ, CUSTF, and land-use planning)</li>
+        <li data-en="<strong>Industrial Emergency Plans</strong>" data-es="<strong>Planes de Emergencia Industrial</strong>"><strong>Industrial Emergency Plans</strong></li>
+        <li data-en="Soil heavy metal plume modeling" data-es="Modelado de plumas de metales pesados en suelo">Soil heavy metal plume modeling</li>
+        <li data-en="Contaminated soil disposal prescriptions" data-es="Prescripciones de disposición de suelos contaminados">Contaminated soil disposal prescriptions</li>
+        <li data-en="<strong>Bioremediation</strong> strategies" data-es="Estrategias de <strong>Biorremediación</strong>"><strong>Bioremediation</strong> strategies</li>
+      </ul>
+
+      <div class="photo-grid">
+        <div class="photo-tile">
+          <img src="fotos/maquetajun21.jpg" alt="Remediated terrain model">
+          <div class="photo-caption" data-en="Terrain after heavy metal soil remediation" data-es="Aspecto del terreno sin suelo contaminado con metales pesados">Terrain after heavy metal soil remediation</div>
+        </div>
+        <div class="photo-tile">
+          <img src="fotos/pcontamina.jpg" alt="Lead and vanadium contamination plume">
+          <div class="photo-caption" data-en="Lead &amp; vanadium soil contamination plume" data-es="Pluma de contaminación de suelo con plomo y vanadio">Lead &amp; vanadium soil contamination plume</div>
+        </div>
+        <div class="photo-tile">
+          <img src="fotos/huellaurb.gif" alt="ZMVM urban footprint growth">
+          <div class="photo-caption" data-en="Urban footprint growth — Valley of Mexico (Remote Sensing)" data-es="Crecimiento de huella urbana ZMVM (Teledetección)">Urban footprint growth — Valley of Mexico (Remote Sensing)</div>
+        </div>
+        <div class="photo-tile">
+          <img src="fotos/eups.jpg" alt="Water erosion soil loss">
+          <div class="photo-caption" data-en="Soil loss by water erosion" data-es="Pérdida de suelo por erosión hídrica">Soil loss by water erosion</div>
+        </div>
       </div>
-</div>
-    <hr>
-<h1>Environmental Impact Specialist at BIOGEOS (Summer 2024)</h1>
-<p>
-  I developed key chapters for regional <strong>Environmental Impact Statements (EIS)</strong> 
-  and conducted <strong>environmental pre-feasibility studies</strong>. Additionally, I led 
-  a field crew in Zacatecas for <strong>vegetation sampling and inventory</strong>.
-</p>
+    </article>
 
-<div class="galler">
-  <div class="image-container">
-    <img src="fotos/bg1.jpg" alt="pr5">
-    <p class="image-caption"> </p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/bg2.JPG" alt="pr6">
-    <p class="image-caption"></p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/bg3.JPG" alt="pr7">
-    <p class="image-caption"> </p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/bg4.JPG" style="width: 100%; height: auto;" alt="pr8">
-    <p class="image-caption"></p>
+    <!-- 2. BIOGEOS -->
+    <article class="content-card">
+      <span class="meta-pill" data-en="Summer 2024 · BIOGEOS" data-es="Verano 2024 · BIOGEOS">Summer 2024 · BIOGEOS</span>
+      <h2 data-en="Environmental Impact Specialist at BIOGEOS" data-es="Especialista en Impacto Ambiental en BIOGEOS">Environmental Impact Specialist at BIOGEOS</h2>
+      <p data-en="I developed key chapters for regional <strong>Environmental Impact Statements (EIS)</strong> and conducted <strong>environmental pre-feasibility studies</strong>. Additionally, I led a field crew in Zacatecas for <strong>vegetation sampling and inventory</strong>."
+         data-es="Desarrollé capítulos clave para <strong>Manifiestos de Impacto Ambiental (MIA) regionales</strong> y realicé <strong>estudios de prefactibilidad ambiental</strong>. Además, lideré una brigada de campo en Zacatecas para <strong>muestreo e inventario de vegetación</strong>.">
+        I developed key chapters for regional <strong>Environmental Impact Statements (EIS)</strong> and conducted <strong>environmental pre-feasibility studies</strong>. Additionally, I led a field crew in Zacatecas for <strong>vegetation sampling and inventory</strong>.
+      </p>
+      <div class="photo-grid">
+        <div class="photo-tile"><img src="fotos/bg1.jpg" alt="BIOGEOS field work 1"></div>
+        <div class="photo-tile"><img src="fotos/bg2.JPG" alt="BIOGEOS field work 2"></div>
+        <div class="photo-tile"><img src="fotos/bg3.JPG" alt="BIOGEOS field work 3"></div>
+        <div class="photo-tile"><img src="fotos/bg4.JPG" alt="BIOGEOS field work 4"></div>
       </div>
-</div>
-    <hr>
+    </article>
 
-<h1>Arborist at GAC S.A. de C.V. (Winter 2023-2024)</h1>
-<p>
-  As a Junior Engineer, I participated in <strong>tree root balling and transplanting</strong> operations in San Miguel de Allende. 
-  I also led the <strong>rescue and relocation of giant barrel cacti</strong> (Biznagas) in Querétaro.
-</p>
-<div class="galler">
-  <div class="image-container">
-    <img src="fotos/gac1.JPG" alt="pr5">
-    <p class="image-caption"> </p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/gac2.jpg" alt="pr6">
-    <p class="image-caption">Banqueo de biznaga gigante</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/gac3.JPG" alt="pr7">
-    <p class="image-caption">Árbol bicentenario de San Miguel </p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/ga3a.JPG" style="width: 100%; height: auto;" alt="pr8">
-    <p class="image-caption">Banqueo de huizache</p>
+    <!-- 3. GAC -->
+    <article class="content-card">
+      <span class="meta-pill" data-en="Winter 2023–2024 · GAC S.A. de C.V." data-es="Invierno 2023–2024 · GAC S.A. de C.V.">Winter 2023–2024 · GAC S.A. de C.V.</span>
+      <h2 data-en="Arborist at GAC S.A. de C.V." data-es="Arborista en GAC S.A. de C.V.">Arborist at GAC S.A. de C.V.</h2>
+      <p data-en="As a Junior Engineer, I participated in <strong>tree root balling and transplanting</strong> operations in San Miguel de Allende. I also led the <strong>rescue and relocation of giant barrel cacti</strong> (Biznagas) in Querétaro."
+         data-es="Como Ingeniero Junior participé en operaciones de <strong>banqueo y trasplante de arbolado</strong> en San Miguel de Allende, y lideré el <strong>rescate y reubicación de biznagas gigantes</strong> en Querétaro.">
+        As a Junior Engineer, I participated in <strong>tree root balling and transplanting</strong> operations in San Miguel de Allende. I also led the <strong>rescue and relocation of giant barrel cacti</strong> (Biznagas) in Querétaro.
+      </p>
+      <div class="photo-grid">
+        <div class="photo-tile"><img src="fotos/gac1.JPG" alt="GAC arboriculture"></div>
+        <div class="photo-tile">
+          <img src="fotos/gac2.jpg" alt="Giant barrel cactus root balling">
+          <div class="photo-caption" data-en="Giant barrel cactus root balling" data-es="Banqueo de biznaga gigante">Giant barrel cactus root balling</div>
+        </div>
+        <div class="photo-tile">
+          <img src="fotos/gac3.JPG" alt="Bicentennial tree San Miguel">
+          <div class="photo-caption" data-en="Bicentennial tree in San Miguel de Allende" data-es="Árbol bicentenario de San Miguel">Bicentennial tree in San Miguel de Allende</div>
+        </div>
+        <div class="photo-tile">
+          <img src="fotos/ga3a.JPG" alt="Huizache root balling">
+          <div class="photo-caption" data-en="Huizache tree root balling" data-es="Banqueo de huizache">Huizache tree root balling</div>
+        </div>
       </div>
-</div>
-    <hr>
+    </article>
 
-<h1>Field Crew Leader at SEDEMA (Summer 2021)</h1>
-<p>
-  My first professional role after graduation was as a <strong>Forestry Crew Leader</strong>. 
-  I was responsible for collecting <strong>relascope (Bitterlich) data</strong> and developing 
-  a short-term <strong>management prescription</strong> for the Zacatenco hill in Mexico City.
-</p>
-
-<div class="galler">
-  <div class="image-container">
-    <img src="fotos/sd1.jpg" alt="pr8">
-    <p class="image-caption"> Eucalipto después del fuego </p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/sd2.jpg" alt="pr9">
-    <p class="image-caption"> Matorrales de la Sierra de Guadalupe</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/sd3.jpg" alt="pr10">
-    <p class="image-caption">Premuestreo forestal Zacatenco</p>
-  </div>
-  <div class="image-container">
-    <img src="fotos/sd4.jpg" style="width: 100%; height: auto;" alt="pr8">
-    <p class="image-caption">Reforestación </p>
+    <!-- 4. SEDEMA -->
+    <article class="content-card">
+      <span class="meta-pill" data-en="Summer 2021 · SEDEMA CDMX" data-es="Verano 2021 · SEDEMA CDMX">Summer 2021 · SEDEMA CDMX</span>
+      <h2 data-en="Field Crew Leader at SEDEMA" data-es="Jefe de Brigada Forestal en SEDEMA">Field Crew Leader at SEDEMA</h2>
+      <p data-en="My first professional role after graduation was as a <strong>Forestry Crew Leader</strong>. I was responsible for collecting <strong>relascope (Bitterlich) data</strong> and developing a short-term <strong>management prescription</strong> for Zacatenco Hill in Mexico City."
+         data-es="Mi primer puesto profesional tras egresar fue como <strong>Jefe de Brigada Forestal</strong>, responsable del levantamiento de <strong>datos relascópicos (Bitterlich)</strong> y la elaboración de una <strong>prescripción de manejo</strong> a corto plazo para el Cerro de Zacatenco en la CDMX.">
+        My first professional role after graduation was as a <strong>Forestry Crew Leader</strong>. I was responsible for collecting <strong>relascope (Bitterlich) data</strong> and developing a short-term <strong>management prescription</strong> for Zacatenco Hill in Mexico City.
+      </p>
+      <div class="photo-grid">
+        <div class="photo-tile">
+          <img src="fotos/sd1.jpg" alt="Eucalyptus after fire">
+          <div class="photo-caption" data-en="Eucalyptus after wildfire" data-es="Eucalipto después del fuego">Eucalyptus after wildfire</div>
+        </div>
+        <div class="photo-tile">
+          <img src="fotos/sd2.jpg" alt="Sierra de Guadalupe scrubland">
+          <div class="photo-caption" data-en="Sierra de Guadalupe scrubland" data-es="Matorrales de la Sierra de Guadalupe">Sierra de Guadalupe scrubland</div>
+        </div>
+        <div class="photo-tile">
+          <img src="fotos/sd3.jpg" alt="Zacatenco pre-sampling">
+          <div class="photo-caption" data-en="Forest pre-sampling at Zacatenco" data-es="Premuestreo forestal Zacatenco">Forest pre-sampling at Zacatenco</div>
+        </div>
+        <div class="photo-tile">
+          <img src="fotos/sd4.jpg" alt="Reforestation">
+          <div class="photo-caption" data-en="Reforestation" data-es="Reforestación">Reforestation</div>
+        </div>
       </div>
-</div>
+    </article>
+
+    <!-- CTA -->
+    <section class="section-block">
+      <div class="cta-banner">
+        <div>
+          <h2 data-en="Looking for reliable external consultancy?" data-es="¿Buscas un consultor externo confiable?">Looking for reliable external consultancy?</h2>
+          <p data-en="Request a quote for MIA, ETJ, CUSTF, MISSE, geospatial modeling, or field inventories."
+             data-es="Solicita una cotización para MIA, ETJ, CUSTF, MISSE, modelado geoespacial o inventarios forestales.">
+            Request a quote for MIA, ETJ, CUSTF, MISSE, geospatial modeling, or field inventories.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-primary" data-en="💬 Quote via WhatsApp" data-es="💬 Cotizar por WhatsApp">💬 Quote via WhatsApp</a>
+          <a href="mailto:mcerickmendoza23@gmail.com" class="btn-secondary" data-en="✉️ Send Email" data-es="✉️ Enviar Correo">✉️ Send Email</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-
-
-  <footer>
-    <p>&copy; Contacts (Whatsapp):+52 5536366287. mcerickmendoza23@gmail.com.</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <div>
+          <strong style="color:#fff;">M.S. Erick Eduardo Mendoza Ruiz</strong><br>
+          <span style="font-size:0.8rem;" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener">📱 +52 5536366287</a>
+        <a href="mailto:mcerickmendoza23@gmail.com">✉️ mcerickmendoza23@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Erick Eduardo Mendoza Ruiz</span>
+      <span data-en="Click any gallery photo to enlarge" data-es="Haz clic en cualquier fotografía para ampliarla">Click any gallery photo to enlarge</span>
+    </div>
   </footer>
 
+  <script src="js/main.js"></script>
 </body>
 </html>

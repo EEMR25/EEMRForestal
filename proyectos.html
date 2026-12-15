@@ -1,75 +1,142 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <link rel="icon" href="fotos/logo.PNG" type="image/PNG">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects EEMR </title>
+  <title>Projects — Erick Mendoza</title>
   <link rel="stylesheet" href="css/style.css">
-
-
 </head>
-<body>
-  <header>
-    <img src="fotos/logo.PNG" alt="Logo" class="imagen-derecha">
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="formacion.html">Formation</a></li>
-        <li><a href="proyectos.html">Projects</a></li>
-        <li><a href="otros.html">Misc</a></li>
-      </ul>
-    </nav>
+<body data-title-en="Projects — Erick Mendoza" data-title-es="Proyectos — Erick Mendoza">
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <span class="brand-text">
+          <span class="brand-name">Erick E. Mendoza Ruiz</span>
+          <span class="brand-sub" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </span>
+      </a>
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" data-en="Home" data-es="Inicio">Home</a></li>
+          <li><a href="pr.html" data-en="Consultancy" data-es="Consultoría">Consultancy</a></li>
+          <li><a href="acad.html" data-en="Research" data-es="Investigación">Research</a></li>
+          <li><a href="proyectos.html" class="active" data-en="Projects" data-es="Proyectos">Projects</a></li>
+          <li><a href="formacion.html" data-en="Formation" data-es="Formación">Formation</a></li>
+          <li><a href="otros.html" data-en="Code &amp; Misc" data-es="Códigos">Code &amp; Misc</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+        </div>
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-nav-cta" data-en="Contact" data-es="Cotizar">Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-<h1>Featured Projects</h1>
-<p>Explore some of the key projects and research initiatives I have been involved in.</p>
-    
-    <div class="projects-grid" style="text-align: center">
-      <!-- Proyecto 1 -->
-      <div class="project-card" style="text-align: center";>
-        <h3>Professional Experience</h3>
-        <img src="fotos/pr.JPG" style="width: 10%; height: auto;" alt="Professional Experience">
-        <p> 
-          Since earning my engineering degree in 2020, I have focused my career on 
-          Environmental Impact Assessment and forecasting, Forest Inventory, and Arboriculture.
-        </p>
-        <a href="pr.html">Read more</a>
-      </div>
-      <hr>
-
-      <!-- Proyecto 2 -->
-      <div class="project-card" style="text-align: center";>
-<h3>Research & Development</h3>
-<img src="fotos/ac.jpg" style="width: 30%; height: auto;" alt="Research and Development">
-<p>
-  I have maintained a commitment to continuous education, specializing first in Forest Sciences 
-  and currently in Geographic Information Science (GIScience). Explore my most recent research and projects.
-</p>
-        <a href="acad.html">Read more</a>
-      </div>
-      <hr>
-
-      <!-- Proyecto 3 -->
-      <div class="project-card" style="text-align: center";>
-<h3>Intership</h3>
-<img src="fotos/pp3.jpg" style="width: 30%; height: auto;" alt="Early Professional Experience">
-<p>
-  Prior to completing my engineering degree, I served as the Curator for the National Museum of Agriculture. 
-  During this period, I began working on Environmental Impact Assessments and environmental service 
-  provision with organizations such as Silvicultores Unidos del Occidente de Chihuahua and AARENAZA S.C., 
-  among other projects.
-</p>
-<a href="pp.html">Read more</a>
-      </div>
-      <hr> 
+  <section class="page-hero">
+    <div class="page-hero-inner">
+      <span class="eyebrow" data-en="Portfolio Overview" data-es="Resumen de Portafolio">Portfolio Overview</span>
+      <h1 data-en="Featured Projects &amp; Experience" data-es="Proyectos Destacados y Experiencia">Featured Projects &amp; Experience</h1>
+      <p data-en="Explore my work across environmental consultancy, cutting-edge LiDAR &amp; GIScience research, and early field experience."
+         data-es="Explora mi trayectoria en consultoría ambiental, investigación de vanguardia en LiDAR y Ciencias de Información Geoespacial, y experiencia de campo inicial.">
+        Explore my work across environmental consultancy, cutting-edge LiDAR &amp; GIScience research, and early field experience.
+      </p>
     </div>
+  </section>
+
+  <main class="container">
+    <section class="section-block">
+      <div class="grid-3">
+        <article class="feature-card">
+          <div class="feature-card-media">
+            <img src="fotos/pr.JPG" alt="Professional Experience">
+            <span class="feature-tag" data-en="Since 2019" data-es="Desde 2019">Since 2019</span>
+          </div>
+          <div class="feature-card-body">
+            <h3 data-en="Professional Consultancy" data-es="Consultoría Profesional">Professional Consultancy</h3>
+            <p data-en="Environmental Impact Assessment (MIA, ETJ, CUSTF, MISSE), spatial forecasting, Forest Inventory, Arboriculture, and remediation projects."
+               data-es="Evaluación y proyección de Impacto Ambiental (MIA, ETJ, CUSTF, MISSE), inventarios forestales, arboricultura y proyectos de remediación.">
+              Environmental Impact Assessment (MIA, ETJ, CUSTF, MISSE), spatial forecasting, Forest Inventory, Arboriculture, and remediation projects.
+            </p>
+            <a href="pr.html" class="card-link" data-en="Explore Consultancy →" data-es="Ver Consultoría →">Explore Consultancy →</a>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card-media">
+            <img src="fotos/ac.jpg" alt="Research and Development">
+            <span class="feature-tag" data-en="R&amp;D · Ph.D." data-es="I+D · Doctorado">R&amp;D · Ph.D.</span>
+          </div>
+          <div class="feature-card-body">
+            <h3 data-en="Research &amp; Development" data-es="Investigación y Desarrollo">Research &amp; Development</h3>
+            <p data-en="Continuous specialization in Forest Sciences and Geographic Information Science (GIScience): LiDAR Relaskop, peer-reviewed papers, theses, and recognitions."
+               data-es="Especialización continua en Ciencias Forestales y Ciencias de Información Geoespacial: LiDAR Relaskop, artículos científicos, tesis y reconocimientos.">
+              Continuous specialization in Forest Sciences and Geographic Information Science (GIScience): LiDAR Relaskop, peer-reviewed papers, theses, and recognitions.
+            </p>
+            <a href="acad.html" class="card-link" data-en="Explore Research →" data-es="Ver Investigación →">Explore Research →</a>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card-media">
+            <img src="fotos/pp3.jpg" alt="Early Professional Experience">
+            <span class="feature-tag" data-en="2014 – 2020" data-es="2014 – 2020">2014 – 2020</span>
+          </div>
+          <div class="feature-card-body">
+            <h3 data-en="Early Experience &amp; Internships" data-es="Prácticas y Experiencia Inicial">Early Experience &amp; Internships</h3>
+            <p data-en="Curator for the National Museum of Agriculture (MNA), early EIS modeling with AARENAZA S.C., and boundary &amp; timber surveying in the Mayab rainforest."
+               data-es="Curaduría en el Museo Nacional de Agricultura (MNA), estudios iniciales de impacto ambiental con AARENAZA S.C. y deslinde forestal en la selva del Mayab.">
+              Curator for the National Museum of Agriculture (MNA), early EIS modeling with AARENAZA S.C., and boundary &amp; timber surveying in the Mayab rainforest.
+            </p>
+            <a href="pp.html" class="card-link" data-en="Explore Early Projects →" data-es="Ver Experiencia Inicial →">Explore Early Projects →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="cta-banner">
+        <div>
+          <h2 data-en="Have a project in mind?" data-es="¿Tienes un proyecto en puerta?">Have a project in mind?</h2>
+          <p data-en="Let's discuss your technical requirements for environmental impact, geospatial analysis, or forest inventories."
+             data-es="Platiquemos sobre tus requerimientos técnicos de impacto ambiental, análisis geoespacial o inventarios forestales.">
+            Let's discuss your technical requirements for environmental impact, geospatial analysis, or forest inventories.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-primary" data-en="💬 Chat on WhatsApp" data-es="💬 Escribir por WhatsApp">💬 Chat on WhatsApp</a>
+          <a href="mailto:mcerickmendoza23@gmail.com" class="btn-secondary" data-en="✉️ Email" data-es="✉️ Correo">✉️ Email</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; Contacts(Whatsapp):+52 5536366287. mcerickmendoza23@gmail.com.</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <div>
+          <strong style="color:#fff;">M.S. Erick Eduardo Mendoza Ruiz</strong><br>
+          <span style="font-size:0.8rem;" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener">📱 +52 5536366287</a>
+        <a href="mailto:mcerickmendoza23@gmail.com">✉️ mcerickmendoza23@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Erick Eduardo Mendoza Ruiz</span>
+      <span data-en="Immediate availability for external consultancy" data-es="Disponibilidad inmediata para consultoría externa">Immediate availability for external consultancy</span>
+    </div>
   </footer>
 
+  <script src="js/main.js"></script>
 </body>
 </html>

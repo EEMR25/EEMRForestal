@@ -1,79 +1,281 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <link rel="icon" href="fotos/logo.PNG" type="image/PNG">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>M.S. Erick Mendoza</title>
+  <title>M.S. Erick Mendoza — Forestry &amp; Geospatial Consultancy</title>
   <link rel="stylesheet" href="css/style.css">
-
 </head>
-<body>
+<body data-title-en="M.S. Erick Mendoza — Forestry &amp; Geospatial Consultancy"
+      data-title-es="M. en C. Erick Mendoza — Consultoría Forestal y Geoespacial">
 
-  <header>
-<img src="fotos/logo.PNG" alt="Logo" class="imagen-derecha">
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="formacion.html">Formation</a></li>
-        <li><a href="proyectos.html">Projects</a></li>
-        <li><a href="otros.html">Misc</a></li>
-      </ul>
-    </nav>
+  <!-- STICKY NAVIGATION -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <span class="brand-text">
+          <span class="brand-name">Erick E. Mendoza Ruiz</span>
+          <span class="brand-sub" data-en="Forestry &amp; Geospatial Consultancy" data-es="Consultoría Forestal y Geoespacial">Forestry &amp; Geospatial Consultancy</span>
+        </span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active" data-en="Home" data-es="Inicio">Home</a></li>
+          <li><a href="pr.html" data-en="Consultancy" data-es="Consultoría">Consultancy</a></li>
+          <li><a href="acad.html" data-en="Research" data-es="Investigación">Research</a></li>
+          <li><a href="proyectos.html" data-en="Projects" data-es="Proyectos">Projects</a></li>
+          <li><a href="formacion.html" data-en="Formation" data-es="Formación">Formation</a></li>
+          <li><a href="otros.html" data-en="Code &amp; Misc" data-es="Códigos">Code &amp; Misc</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+          <button type="button" class="lang-btn active" data-set-lang="en">EN</button>
+        </div>
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-nav-cta"
+           data-en="Contact" data-es="Cotizar">Contact</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h1> M.S. Erick Eduardo Mendoza Ruiz </h1>
-      <p> Since 2019, I have focused on diagnosing and prescribing environmental impact mitigation. My background combines extensive field experience in vegetation sampling with solid academic training as a Forest Engineer and Master of Science, specializing in hydrology, landscape ecology, and fire ecology.
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span data-en="Available for Independent Consultancy &amp; Technical Advisory"
+                data-es="Disponible para Consultoría Independiente y Asesoría Técnica">Available for Independent Consultancy &amp; Technical Advisory</span>
+        </div>
 
-I am currently developing innovative technology to integrate TLS (Terrestrial Laser Scanning) point clouds with Relascopy. This research aims to prove a breakthrough hypothesis: a method to extract full structural data for an entire hectare from a single sampling point.
+        <h1 data-en="Geospatial Science &amp; Forest Engineering for Strategic Decisions"
+            data-es="Ciencia Geoespacial e Ingeniería Forestal para Decisiones Estratégicas">Geospatial Science &amp; Forest Engineering for Strategic Decisions</h1>
 
-Working as an independent consultant, I provide specialized technical advisory and external consultancy with immediate availability.
-  </p>
-    </section>
+        <p class="hero-lead"
+           data-en="<strong>M.S. Erick Eduardo Mendoza Ruiz</strong> — Since 2019, I diagnose and prescribe environmental impact mitigation, combining field vegetation sampling with advanced LiDAR, GIS, hydrology, landscape ecology, and fire ecology modeling."
+           data-es="<strong>M. en C. Erick Eduardo Mendoza Ruiz</strong> — Desde 2019 diagnostico y prescribo medidas de mitigación de impacto ambiental, combinando experiencia de campo en muestreo de vegetación con modelado avanzado en LiDAR, SIG, hidrología, ecología del paisaje y del fuego.">
+          <strong>M.S. Erick Eduardo Mendoza Ruiz</strong> — Since 2019, I diagnose and prescribe environmental impact mitigation, combining field vegetation sampling with advanced LiDAR, GIS, hydrology, landscape ecology, and fire ecology modeling.
+        </p>
 
-    <ul class="skills">
-      <li>📊 Data Analysis (Spatial & Statistical)</li>
-      <li>🌧️ Forest Hydrology</li>
-      <li>🌳 Forest Management</li>
-      <li>🔥 Fire Ecology</li>
-      <li>🛠 Environmental Impact Assessment (EIA)</li>
-      <li>🌐 Geospatial Data Processing</li>
-    </ul>
+        <div class="hero-buttons">
+          <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-primary"
+             data-en="💬 Request a Consultation" data-es="💬 Solicitar Asesoría / Cotización">💬 Request a Consultation</a>
+          <a href="pr.html" class="btn-secondary"
+             data-en="Explore Consultancy Services →" data-es="Ver Servicios de Consultoría →">Explore Consultancy Services →</a>
+        </div>
+      </div>
 
-    <section>
-      <div class="gallery gallery-index">
-        <img src="fotos/i1.JPG" alt="Descripción de la imagen 1"><img src="fotos/i2.JPG" alt="Descripción de la imagen 2"><img src="fotos/i3.JPG" alt="Descripción de la imagen 3"><img src="fotos/i4.jpg" alt="Descripción de la imagen 4"><img src="fotos/i5.JPG" alt="Descripción de la imagen 5"><img src="fotos/I6.JPG" alt="Descripción de la imagen 6"><img src="fotos/i7.jpg" alt="Descripción de la imagen 7"><img src="fotos/i8.jpg" alt="Descripción de la imagen 8">
+      <div class="hero-visual">
+        <img src="fotos/lr2027.gif" alt="LiDAR Relaskop 3D Visualizer">
+        <div class="hero-visual-caption">
+          <strong data-en="LiDAR Relaskop (TLS + Relascopy)" data-es="LiDAR Relaskop (TLS + Relascopía)">LiDAR Relaskop (TLS + Relascopy)</strong>
+          <a href="acad.html" style="color:#86efac; font-weight:700;" data-en="View Research →" data-es="Ver Investigación →">View Research →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS BAR -->
+  <section class="metrics-bar">
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <div class="metric-value">2019+</div>
+        <div class="metric-label" data-en="Independent Consultancy" data-es="Consultoría Independiente">Independent Consultancy</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">MIA · ETJ · MISSE</div>
+        <div class="metric-label" data-en="Regulatory &amp; Environmental Studies" data-es="Estudios Ambientales y Regulatorios">Regulatory &amp; Environmental Studies</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">TLS LiDAR</div>
+        <div class="metric-label" data-en="3D Point Cloud Forest Mensuration" data-es="Medición Forestal con Nubes 3D">3D Point Cloud Forest Mensuration</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-value">29+</div>
+        <div class="metric-label" data-en="Open Geospatial &amp; Hydrology Scripts" data-es="Scripts Geoespaciales e Hidrológicos">Open Geospatial &amp; Hydrology Scripts</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- SERVICES / SPECIALTIES -->
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-eyebrow" data-en="What I Deliver" data-es="Servicios Especializados">What I Deliver</span>
+        <h2 data-en="Core Consultancy &amp; Technical Capabilities" data-es="Áreas de Especialidad y Consultoría">Core Consultancy &amp; Technical Capabilities</h2>
+        <p data-en="Rigorous environmental diagnostics, geospatial modeling, and regulatory documentation with immediate availability for external consultancy."
+           data-es="Diagnósticos ambientales rigurosos, modelación geoespacial y documentación técnica regulatoria con disponibilidad inmediata para consultoría externa.">
+          Rigorous environmental diagnostics, geospatial modeling, and regulatory documentation with immediate availability for external consultancy.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="service-icon">🛠️</div>
+          <h3 data-en="Environmental Impact (MIA, ETJ, CUSTF, MISSE)" data-es="Impacto Ambiental (MIA, ETJ, CUSTF, MISSE)">Environmental Impact (MIA, ETJ, CUSTF, MISSE)</h3>
+          <p data-en="Preparation of Environmental Impact Statements, MISSE, land-use change technical reports, suitability maps, and remediation prescriptions."
+             data-es="Elaboración de Manifiestos de Impacto Ambiental (MIA), MISSE, ETJ, CUSTF, mapas de aptitud territorial y prescripciones de remediación.">
+            Preparation of Environmental Impact Statements, MISSE, land-use change technical reports, suitability maps, and remediation prescriptions.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="service-icon">🌐</div>
+          <h3 data-en="Geospatial &amp; LiDAR Processing" data-es="Procesamiento Geoespacial y LiDAR">Geospatial &amp; LiDAR Processing</h3>
+          <p data-en="TLS point-cloud relascopy, Remote Sensing classification (Sentinel-2 / GEE), Markov Chain projections, and custom Python/R GIS automation."
+             data-es="Relascopía con nubes de puntos TLS, clasificación por teledetección (Sentinel-2 / GEE), cadenas de Markov y automatización en Python/R.">
+            TLS point-cloud relascopy, Remote Sensing classification (Sentinel-2 / GEE), Markov Chain projections, and custom Python/R GIS automation.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="service-icon">🌧️</div>
+          <h3 data-en="Forest Hydrology &amp; Erosion" data-es="Hidrología Forestal y Erosión">Forest Hydrology &amp; Erosion</h3>
+          <p data-en="Water balance modeling, groundwater recharge zone identification, SCS runoff modeling, and water/wind soil loss estimation."
+             data-es="Modelación de balance hídrico, zonas potenciales de recarga de acuíferos, escurrimiento SCS y estimación de pérdida de suelo hídrica y eólica.">
+            Water balance modeling, groundwater recharge zone identification, SCS runoff modeling, and water/wind soil loss estimation.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="service-icon">🌳</div>
+          <h3 data-en="Forest Management &amp; Inventories" data-es="Manejo e Inventarios Forestales">Forest Management &amp; Inventories</h3>
+          <p data-en="Field vegetation sampling, Bitterlich relascopy, timber pre-sampling, tree transplanting/relocation, and management prescriptions."
+             data-es="Muestreo de vegetación en campo, relascopía de Bitterlich, premuestreos maderables, banqueo/trasplante y prescripciones de manejo.">
+            Field vegetation sampling, Bitterlich relascopy, timber pre-sampling, tree transplanting/relocation, and management prescriptions.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="service-icon">🔥</div>
+          <h3 data-en="Fire &amp; Landscape Ecology" data-es="Ecología del Fuego y del Paisaje">Fire &amp; Landscape Ecology</h3>
+          <p data-en="Multi-temporal LULC trajectories, landscape metrics, fire regime assessment, and wildland fire prevention planning."
+             data-es="Trayectorias multitemporales de uso de suelo, métricas del paisaje, evaluación de regímenes de fuego y planeación preventiva.">
+            Multi-temporal LULC trajectories, landscape metrics, fire regime assessment, and wildland fire prevention planning.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="service-icon">📊</div>
+          <h3 data-en="Spatial &amp; Statistical Data Analysis" data-es="Análisis Espacial y Estadístico">Spatial &amp; Statistical Data Analysis</h3>
+          <p data-en="Sampling effort design, heavy metal plume modeling, spatial autocorrelation, climate anomaly analysis, and decision-ready cartography."
+             data-es="Diseño de esfuerzo de muestreo, modelado de plumas de metales pesados, autocorrelación espacial, anomalías climáticas y cartografía ejecutiva.">
+            Sampling effort design, heavy metal plume modeling, spatial autocorrelation, climate anomaly analysis, and decision-ready cartography.
+          </p>
+        </article>
       </div>
     </section>
+
+    <!-- FEATURED WORK SPOTLIGHT -->
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-eyebrow" data-en="Featured Portfolio" data-es="Portafolio Destacado">Featured Portfolio</span>
+        <h2 data-en="Proven Results in Consultancy &amp; Innovation" data-es="Resultados Comprobados en Consultoría e Innovación">Proven Results in Consultancy &amp; Innovation</h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="feature-card">
+          <div class="feature-card-media">
+            <img src="fotos/huellaurb.gif" alt="Urban footprint remote sensing">
+            <span class="feature-tag" data-en="Consultancy · Since 2019" data-es="Consultoría · Desde 2019">Consultancy · Since 2019</span>
+          </div>
+          <div class="feature-card-body">
+            <h3 data-en="Environmental &amp; Geospatial Consultancy" data-es="Consultoría Ambiental y Geoespacial">Environmental &amp; Geospatial Consultancy</h3>
+            <p data-en="Specialized deliverables for CAMDES, AARENAZA, GDT Ambiental, BIOGEOS, GAC, and SEDEMA: MIA, ETJ, CUSTF, MISSE, erosion, bioremediation, and field inventories."
+               data-es="Entregables especializados para CAMDES, AARENAZA, GDT Ambiental, BIOGEOS, GAC y SEDEMA: MIA, ETJ, CUSTF, MISSE, erosión, biorremediación e inventarios en campo.">
+              Specialized deliverables for CAMDES, AARENAZA, GDT Ambiental, BIOGEOS, GAC, and SEDEMA: MIA, ETJ, CUSTF, MISSE, erosion, bioremediation, and field inventories.
+            </p>
+            <a href="pr.html" class="card-link" data-en="Explore Consultancy Portfolio →" data-es="Ver Experiencia y Entregables →">Explore Consultancy Portfolio →</a>
+          </div>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-card-media">
+            <img src="fotos/lr2027.gif" alt="LiDAR Relaskop Research">
+            <span class="feature-tag" data-en="R&amp;D · CentroGeo &amp; CZU" data-es="I+D · CentroGeo y CZU">R&amp;D · CentroGeo &amp; CZU</span>
+          </div>
+          <div class="feature-card-body">
+            <h3 data-en="Angular Sampling with TLS Point Clouds" data-es="Muestreo Angular con Nubes de Puntos TLS">Angular Sampling with TLS Point Clouds</h3>
+            <p data-en="Developing LiDAR Relaskop to extract full structural forest data for an entire hectare from a single sampling point, in collaboration between CentroGeo and CZU Prague."
+               data-es="Desarrollo de LiDAR Relaskop para extraer datos estructurales completos de una hectárea desde un solo punto de muestreo, en colaboración entre CentroGeo y CZU Praga.">
+              Developing LiDAR Relaskop to extract full structural forest data for an entire hectare from a single sampling point, in collaboration between CentroGeo and CZU Prague.
+            </p>
+            <a href="acad.html" class="card-link" data-en="View Research, Papers &amp; Certificates →" data-es="Ver Investigación, Artículos y Constancias →">View Research, Papers &amp; Certificates →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FIELDWORK GALLERY -->
+    <section class="section-block">
+      <div class="section-header">
+        <span class="section-eyebrow" data-en="Fieldwork &amp; Landscapes" data-es="Trabajo de Campo y Paisajes">Fieldwork &amp; Landscapes</span>
+        <h2 data-en="From High-Mountain Forests to Geospatial Lab" data-es="De los Bosques de Montaña al Laboratorio Geoespacial">From High-Mountain Forests to Geospatial Lab</h2>
+        <p data-en="Click any image to view it full-size." data-es="Haz clic en cualquier fotografía para ampliarla.">Click any image to view it full-size.</p>
+      </div>
+
+      <div class="photo-grid">
+        <div class="photo-tile ratio-16-9"><img src="fotos/i1.JPG" alt="Fieldwork landscape 1"></div>
+        <div class="photo-tile ratio-16-9"><img src="fotos/i2.JPG" alt="Fieldwork landscape 2"></div>
+        <div class="photo-tile ratio-16-9"><img src="fotos/i3.JPG" alt="Fieldwork landscape 3"></div>
+        <div class="photo-tile ratio-16-9"><img src="fotos/i4.jpg" alt="Fieldwork landscape 4"></div>
+        <div class="photo-tile ratio-16-9"><img src="fotos/i5.JPG" alt="Fieldwork landscape 5"></div>
+        <div class="photo-tile ratio-16-9"><img src="fotos/I6.JPG" alt="Fieldwork landscape 6"></div>
+        <div class="photo-tile ratio-16-9"><img src="fotos/i7.jpg" alt="Fieldwork landscape 7"></div>
+        <div class="photo-tile ratio-16-9"><img src="fotos/i8.jpg" alt="Fieldwork landscape 8"></div>
+      </div>
+    </section>
+
+    <!-- CLIENT CTA BANNER -->
+    <section class="section-block" id="contact">
+      <div class="cta-banner">
+        <div>
+          <h2 data-en="Need specialized environmental or geospatial advisory?"
+              data-es="¿Necesitas asesoría ambiental, forestal o geoespacial?">Need specialized environmental or geospatial advisory?</h2>
+          <p data-en="Immediate availability for external consultancy, MIA/ETJ/CUSTF/MISSE studies, LiDAR point-cloud processing, and spatial modeling."
+             data-es="Disponibilidad inmediata para consultoría externa, elaboración de MIA/ETJ/CUSTF/MISSE, procesamiento LiDAR y modelación espacial.">
+            Immediate availability for external consultancy, MIA/ETJ/CUSTF/MISSE studies, LiDAR point-cloud processing, and spatial modeling.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://wa.me/525536366287" target="_blank" rel="noopener" class="btn-primary"
+             data-en="💬 WhatsApp: +52 55 3636 6287" data-es="💬 WhatsApp: +52 55 3636 6287">💬 WhatsApp: +52 55 3636 6287</a>
+          <a href="mailto:mcerickmendoza23@gmail.com" class="btn-secondary"
+             data-en="✉️ Send Email" data-es="✉️ Enviar Correo">✉️ Send Email</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <div class="modal" id="modal">
-    <img src="" alt="Imagen ampliada" id="modalImage">
-  </div>
-
-  <script>
-    const modal = document.getElementById('modal');
-    const modalImage = document.getElementById('modalImage');
-    const images = document.querySelectorAll('.gallery img');
-
-    images.forEach(image => {
-      image.addEventListener('click', () => {
-        modalImage.src = image.src;
-        modal.classList.add('active');
-      });
-    });
-
-    modal.addEventListener('click', () => {
-      modal.classList.remove('active');
-    });
-  </script>
-  
-  <footer>
-    <p>&copy; Contact (Whatsapp): +52 5536366287. mcerickmendoza23@gmail.com.</p>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="fotos/logo.PNG" alt="EEMR Logo">
+        <div>
+          <strong style="color:#fff;">M.S. Erick Eduardo Mendoza Ruiz</strong><br>
+          <span style="font-size:0.8rem;" data-en="Forest Engineer · M.Sc. Forest Sciences · GIScience" data-es="Ing. Forestal · M. en C. Forestales · Ciencias de Información Geoespacial">Forest Engineer · M.Sc. Forest Sciences · GIScience</span>
+        </div>
+      </div>
+      <div class="footer-contact">
+        <a href="https://wa.me/525536366287" target="_blank" rel="noopener">📱 +52 5536366287</a>
+        <a href="mailto:mcerickmendoza23@gmail.com">✉️ mcerickmendoza23@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; Erick Eduardo Mendoza Ruiz</span>
+      <span data-en="Forestry, Environmental Impact &amp; Geospatial Consultancy" data-es="Consultoría Forestal, Impacto Ambiental y Geomática">Forestry, Environmental Impact &amp; Geospatial Consultancy</span>
+    </div>
   </footer>
 
-
+  <script src="js/main.js"></script>
 </body>
 </html>
