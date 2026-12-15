@@ -99,6 +99,38 @@
       margin: 6px 0;
     }
 
+    h2.code-category {
+      color: #2e7d32;
+      max-width: 800px;
+      margin: 28px auto 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #c8e6c9;
+      font-size: 1.35rem;
+    }
+
+    .code-list p {
+      margin: 12px auto;
+      padding: 10px 14px;
+      background-color: #ffffff;
+      border-left: 4px solid #2e7d32;
+      border-radius: 6px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      font-size: 1rem;
+      text-align: left;
+    }
+
+    .code-list a {
+      display: inline-block;
+      margin-top: 4px;
+      color: #2e7d32;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .code-list a:hover {
+      text-decoration: underline;
+    }
+
     /* Estilos para la galería */
     .gallery {
       display: grid; /* Activa el modo grid */

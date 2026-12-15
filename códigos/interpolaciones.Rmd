@@ -1,0 +1,214 @@
+---
+title: "Interpolaciones"
+output: html_document
+date: "2025-10-28"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+library(raster) #Para manipular los raster
+library(rspat)
+
+install.packages("gstat")
+install.packages("elevatr")
+
+library(gstat)
+library(elevatr)
+
+db=read.csv("C:/Users/estudiante05/Desktop/EEMR25/28oct25/clima_ags.csv")
+shp=st_read("C:/Users/estudiante05/Desktop/EEMR25/28oct25/ags.shp")
+
+elev=get_elev_raster(shp,z=9)
+
+elev= mask(x = elev, mask = shp)
+plot(elev)
+
+slope <- terrain(elev, opt = "slope")
+aspect <- terrain(elev, opt = "aspect")
+hill <- hillShade(slope, aspect, angle = 45, direction = 45)
+plot(hill,col=grey(0:100/100),main="Hillshade y color transparente",legend=FALSE)
+plot(elev,col=rainbow(100,start=0.1,end=0.7,rev=TRUE),alpha=0.25,add=TRUE)
+points(db[,c('lon','lat')],pch=19,cex=0.25,col='red')
+
+months=unique(db$mth)  #Aquí están todos los meses
+fields=names(db)[8:15] #Aquí están los nombres de los campos
+m=months[5]  #El mes de mayo
+yr=1983 # Año seleccionado
+field=fields[8] #Campo de la temperatura
+#Seleccionamos el campo de temperatura y el numero de estacion
+cdb=db[db$yr==yr & db$mth==m,]
+#Removemos los na
+cdb=cdb[!is.na(cdb[,field]),]
+
+#Esto convierte la base de datos en un objeto vectorial de la librería terra
+#Esto convierte la base de datos en un objeto vectorial de la librería terra
+dbX=terra::vect(cdb, c("lon", "lat"),crs=as.character(crs(shp)))
+colores=colorRampPalette(c('dark blue','blue','green', 'yellow','orange','red','dark red'))
+cuts=floor(min(cdb[,field],na.rm=T)):ceiling(max(cdb[,field],na.rm=T))
+plot(st_geometry(shp),col="light gray",lwd=3,border="dark gray",axes = TRUE, main=paste(field, cdb$mth[1],cdb$yr[1]))
+plot(dbX, field, type="interval", col=colores(length(cuts)-1), legend="bottomright", cex=2, add=TRUE,breaks=cuts,mar = rep(0, 4))
+text(dbX, "nsta", cex=0.8, pos=4)
+
+RMSE <- function(observed, predicted) {
+  sqrt(mean((predicted - observed)^2, na.rm=TRUE))
+}
+baseError <- RMSE(mean(cdb[,field]), cdb[,field])
+print(baseError)
+
+=====================IDW==============================
+
+dat=cdb[,c('nsta','lat','lon','alt',field)]
+names(dat)=c("nsta","y","x","h",field)
+#Aqui se construye el modelo
+gs <- gstat(formula=as.formula(paste(field,'~1')), locations=~x+y, data=dat,nmax=3,set = list(idp = 2))
+# Aquí se aplica el modelo a cada punto del raster del estado de México
+idw <- interpolate(elev, gs, debug.level=0)
+# Se enmascara el raster de salida para cortarlo a los límites del estado
+idwr <- mask(idw,shp)
+plot(idwr)
+
+#Se grafica el mapa de sombras
+plot(hill,col=grey(0:100/100),main="Temperaturas interpoladas con IDW", legend=FALSE)
+#Sobre ese mapa se pone en falso color la temperatura interpolada
+plot(idwr, col=rainbow(100,start=0.0,end=0.62,rev=TRUE),alpha=0.5,add=TRUE,main="Inverse distance weighting")
+plot(st_geometry(shp),border='gray',add=TRUE,lwd=2)
+#Agregamos las marcas de las estaciones
+plot(st_as_sf(dbX)[field],add=TRUE,pal=rainbow(7,start=0.0,end=0.62,rev=TRUE),pch=20,cex=1)
+
+
+##predict(gs,dat)
+##RMSE(dat[,field],predict(gs,dat)[,3])
+
+===========Validación cruzada===============
+
+library(gstat)
+
+months=unique(db$mth)  #Aquí están todos los meses
+fields=names(db)[8:15] #Aquí están los nombres de los campos
+m=months[5]  #El mes de mayo
+yr=1983 # Año seleccionado
+field=fields[8] #Campo de la temperatura
+#Seleccionamos el campo de temperatura y el numero de estacion
+cdb=db[db$yr==yr & db$mth==m,]
+#Removemos los na
+cdb=cdb[!is.na(cdb[,field]),]
+
+#Número de folds
+k=5
+#1:k son los enteros de 1 a 5, este arreglo se repite ceiling(nrow(clima)/k)) veces con la función rep
+#La función sample los aleatoriza
+kf <- sample(rep(1:k, ceiling(nrow(cdb)/k))[1:nrow(cdb)], replace=F)
+#Vemos como es el arreglo kf
+head(kf)
+
+RMSE <- function(observed, predicted) {
+    sqrt(mean((predicted - observed)^2, na.rm=TRUE))
+    }
+    
+# El error que se comete al usar este modelo es la diferencia entre la media anterior y los datos de prueba
+error=RMSE(prueba,mean(entrenamiento))
+print(paste("Error cuadrático medio del fold",4,"es:",error))
+  
+#Selecciona todos los elementos que no son del fold 4
+
+plot(entrenamiento,col="black",main='Modelo nulo, fold de prueba 4',pch=20,
+    xlim=c(0,nrow(cdb)),xlab='Datos',ylab='Temperatura')
+points( (length(entrenamiento)+1):(nrow(cdb)), prueba, col='red',pch=20 )
+lines(c(1,nrow(cdb)),rep(mean(entrenamiento),2), col="blue" )
+legend(x=1,y=5,c("Entrenamiento","Prueba","Modelo nulo"),fill=c("black","red","blue"), horiz=T )
+
+
+#Desde 1 hasta k=5 folds
+errores=NULL
+for (fold in 1:k)
+{
+    entrenamiento=cdb[,field][kf!=fold]
+    prueba=cdb[,field][kf==fold]
+    error=RMSE(prueba,mean(entrenamiento))
+    errores=c(errores,error)
+    print(paste("Error cuadrático medio del fold",fold,"es:",error))
+}
+
+#Error promedio
+print(paste("Error promedio del modelo nulo:",mean(errores)))
+
+library(gstat)
+dat=cdb[,c('nsta','lat','lon','alt',field)]
+names(dat)=c("nsta","y","x","h",field)
+#Desde 1 hasta k=5 folds
+erroresNulo=NULL
+erroresIDW=NULL
+for (fold in 1:k)
+{
+    entrenamiento=dat[kf!=fold,] #Tiene NoSta,latitud, longitud,altura, y T
+    prueba=dat[kf==fold,]
+    #Entrenamiento con los que no son del fold
+    gs <- gstat(formula=as.formula(paste(field,'~1')), locations=~x+y, data=entrenamiento,nmax=3,set = list(idp = 2))
+    # Prueba con los que si son del fold
+    Tidw <- predict(gs,prueba)[,3]
+    #Noten que esta comparación es entre datos de prueba reales, e interpolados en las x y y de prueba
+    erroresIDW=c(erroresIDW,RMSE(prueba[,field],Tidw))
+    erroresNulo=c(erroresNulo,RMSE(prueba[,field],mean(entrenamiento[,field])))
+}
+
+#Error promedio
+print(paste("Error promedio del modelo nulo:",mean(erroresNulo)))
+
+print(paste("Error promedio del modelo IDW:",mean(erroresIDW)))
+
+
+=================Ejemplo final===============================
+#Número de folds
+k=nrow(dat)
+kf <- sample(rep(1:k, ceiling(nrow(dat)/k))[1:nrow(dat)], replace=F)
+#Desde 1 hasta k=nrow(clima) folds
+erroresNulo=NULL
+erroresIDW=NULL
+for (fold in 1:k){
+    entrenamiento=dat[kf!=fold,]
+    prueba=dat[kf==fold,]
+    gs <- gstat(formula=as.formula(paste(field,'~1')), locations=~x+y, data=entrenamiento,nmax=3,set = list(idp = 2))
+    Tidw <- predict(gs,prueba)[,3]
+    #Noten que esta comparación es entre datos de prueba reales, e interpolados en las x y y de prueba
+    erroresIDW=c(erroresIDW,RMSE(prueba[,field],Tidw))
+    erroresNulo=c(erroresNulo,RMSE(prueba[,field],mean(entrenamiento[,field])))
+}
+h1 <- hist(erroresIDW,breaks=10, plot=FALSE)
+h2 <- hist(erroresNulo,breaks=10, plot=FALSE)
+
+#Error promedio
+print(paste("Error promedio del modelo nulo:",mean(erroresNulo)))
+
+print(paste("Error promedio del modelo IDW:",mean(erroresIDW)))
+
+plot( h2, col=rgb(1,0,0,1/4,alpha=0.5), xlim=c(-1,6),ylim=c(0,16),xlab="Error al cuadrado",main="Histograma de errores cuadrados")  # second
+plot( h1, col=rgb(0,0,1,1/4,alpha=0.5), xlim=c(-1,6), add=TRUE)  #  histogram
+legend(x=5,y=10,c("Nulo","IDW"),fill=c(rgb(1,0,0,1/4,alpha=0.5),rgb(0,0,1,1/4,alpha=0.5)), horiz=F )
+
+================Interpolación lineal===========================
+
+#Entrenamos el modelo
+mdl=lm(as.formula(paste(field,'~lon+lat+alt')),data=cdb)
+#Se extraen las coordenadas del raster del estado en un data frame
+testData=data.frame(coordinates(elev),values(elev))
+#Asignamos a las coordenadas de los datos de prueba los mismos nombres usados en el modelo
+names(testData)=c("lon","lat","alt")
+#Se agrega el campo del temperatura al data frame con las temperaturas interpoladas
+testData$T=predict(mdl,testData)
+#Cambiamos los valores de elevación por valores de temperatura interpolada
+result=elev
+values(result)=testData$T
+result= mask(x = result, mask = shp)
+
+#Se grafica el mapa de sombras
+plot(hill,col=grey(0:100/100),main="Temperaturas interpoladas con un modelo lineal", legend=FALSE)
+#Sobre ese mapa se pone en falso color la temperatura interpolada
+plot(result, col=rainbow(100,start=0.0,end=0.62,rev=TRUE),alpha=0.5,add=TRUE)
+plot(st_geometry(shp),border='gray',add=TRUE)
+#Agregamos las marcas de las estaciones
+plot(st_as_sf(dbX)[field],add=TRUE,pal=rainbow(7,start=0.0,end=0.62,rev=TRUE),pch=20,cex=1.5)
+
+#summary(mdl)
+

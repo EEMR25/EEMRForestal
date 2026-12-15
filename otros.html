@@ -2,17 +2,15 @@
 <html lang="en">
 <head>
   <link rel="icon" href="fotos/logo.PNG" type="image/PNG">
-  <img src="fotos/logo.PNG" alt="Logo" class="imagen-derecha">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Misc EEMR</title>
   <link rel="stylesheet" href="css/style.css">
-
 </head>
 <body>
 
   <header>
-  <img src="fotos/logo.PNG" alt="Logo" class="imagen-derecha">
+    <img src="fotos/logo.PNG" alt="Logo" class="imagen-derecha">
     <nav>
       <ul>
         <li><a href="index.html">Home</a></li>
@@ -25,58 +23,134 @@
 
   <main>
     <section>
-<h1>Bionautica</h1>
-<p>
-  Bionautica is an informal scientific outreach project that organizes seminars, 
-  fieldwork campaigns, and the dissemination of formal research results. 
-  It also features environmental memes and is recognized as an environmentalist collective. 
-  <strong>CLICK ON THE IMAGE</strong>
-</p>
+      <h1>Bionautica</h1>
+      <p>
+        Bionautica is an informal scientific outreach project that organizes seminars, 
+        fieldwork campaigns, and the dissemination of formal research results. 
+        It also features environmental memes and is recognized as an environmentalist collective. 
+        <strong>CLICK ON THE IMAGE</strong>
+      </p>
 
-<div class="image-container">
-  <a href="https://www.facebook.com/bionautica.mx" target="_blank">
-   <img src="fotos/bion.jpg" alt="ot1" style="width: 500px; height: auto; display: block; margin: 0 auto;">
-
-  </a>
+      <div class="image-container">
+        <a href="https://www.facebook.com/bionautica.mx" target="_blank">
+          <img src="fotos/bion.jpg" alt="ot1" style="width: 500px; height: auto; display: block; margin: 0 auto;">
+        </a>
+      </div>
     </section>
 
+    <hr>
 
-<section>
-  <h1>Code Snippets & Scripts</h1>
-  <p>
-    These scripts were developed with AI assistance to streamline my daily workflow. 
-    I hope you find them useful for your own projects.
-  </p>
+    <section>
+      <h1>Code Snippets &amp; Scripts</h1>
+      <p>
+        These scripts were developed with AI assistance to streamline my daily workflow in geospatial analysis, remote sensing, LiDAR processing, and forest hydrology. 
+        I hope you find them useful for your own projects.
+      </p>
 
-  <p>Casts a matrix or image to integer type</p> 
-  <a href="códigos/castinteger.py" download>View Code</a>
-  
-  <p>Performs morphological closing on a raster image</p> 
-  <a href="códigos/cerradura.py" download>View Code</a>
-  
-  <p>Performs morphological closing with a customizable kernel</p> 
-  <a href="códigos/cerraduraxkernel.py" download>View Code</a>
-  
-  <p>Removes isolated pixels from a binary image (Despeckle)</p> 
-  <a href="códigos/eliminariaslados.py" download>View Code</a>
-  
-  <p>Extracts individual bands from a multi-band raster image</p> 
-  <a href="códigos/extreaer1banda.py" download>View Code</a>
-  
-  <p>Calculates Moran's Index (Spatial Autocorrelation) for a raster</p> 
-  <a href="códigos/IM_EEMR.py" download>View Code</a>
-  
-  <p>Fills NA/Missing values with a specified constant</p>
-  <a href="códigos/llenarNA.py" download>View Code</a>
-  
-  <p>Merges all CSV files in a folder into a single file</p>
-  <a href="códigos/unircsvencarpeta.py" download>View Code</a>
-</section>
+      <h2 class="code-category">Raster Processing &amp; Spatial Analysis</h2>
+      <div class="code-list">
+        <p><strong>Integer Type Casting (Python):</strong> Casts a matrix or raster image to integer type.<br>
+        <a href="códigos/castinteger.py" download>View Code</a></p>
+
+        <p><strong>Morphological Closing (Python):</strong> Performs morphological closing on a raster image.<br>
+        <a href="códigos/cerradura.py" download>View Code</a></p>
+
+        <p><strong>Custom-Kernel Morphological Closing (Python):</strong> Performs morphological closing with a customizable kernel.<br>
+        <a href="códigos/cerraduraxkernel.py" download>View Code</a></p>
+
+        <p><strong>Binary Despeckle Filter (Python):</strong> Removes isolated pixels from a binary image.<br>
+        <a href="códigos/eliminariaslados.py" download>View Code</a></p>
+
+        <p><strong>Single-Band Extraction (Python):</strong> Extracts individual bands from a multi-band raster image.<br>
+        <a href="códigos/extreaer1banda.py" download>View Code</a></p>
+
+        <p><strong>Moran's Index Spatial Autocorrelation (Python):</strong> Calculates Moran's Index for a raster.<br>
+        <a href="códigos/IM_EEMR.py" download>View Code</a></p>
+
+        <p><strong>Constant NoData / NA Filler (Python):</strong> Fills NA/missing raster values with a specified constant.<br>
+        <a href="códigos/llenarNA.py" download>View Code</a></p>
+
+        <p><strong>QGIS Binary Patch Size Filter (PyQGIS):</strong> Loads and filters binary raster patches by size in QGIS.<br>
+        <a href="códigos/filtrotamaños.txt" download>View Code</a></p>
+
+        <p><strong>Fixed-Extent Vector Rasterization (PyQGIS):</strong> Rasterizes vector layers to an exact bounding box and resolution filling background pixels with zero.<br>
+        <a href="códigos/rasterizarcon0v2.py" download>View Code</a></p>
+
+        <p><strong>Raster Spike &amp; NoData Filter (Python / GDAL):</strong> Robust 3×3 neighborhood mean filter that removes extreme outlier spikes and fills NoData gaps.<br>
+        <a href="códigos/spikes.py" download>View Code</a></p>
+
+        <p><strong>Logical Raster Alignment &amp; Overlay (Python / GDAL):</strong> Reprojects and aligns a secondary raster to a base grid and applies conditional pixel replacement.<br>
+        <a href="códigos/superposicionraster.py" download>View Code</a></p>
+
+        <p><strong>Markov Chain Urban Expansion Projection (R):</strong> Computes land-use transition matrices and Markov Chain projections with <code>terra</code> and <code>markovchain</code>.<br>
+        <a href="códigos/markov80zmvmurb.R" download>View Code</a></p>
+      </div>
+
+      <h2 class="code-category">Remote Sensing &amp; LiDAR</h2>
+      <div class="code-list">
+        <p><strong>Sentinel-2 Random Forest Classification (Google Earth Engine):</strong> Supervised land-cover classification of Sentinel-2 imagery using Random Forest in GEE.<br>
+        <a href="códigos/RForestgee.txt" download>View Code</a></p>
+
+        <p><strong>Sentinel-2 Linear Discriminant Analysis — LDA (Google Earth Engine):</strong> Applies LDA transformation on Sentinel-2 imagery with confusion matrix, overall accuracy, and Kappa index.<br>
+        <a href="códigos/LDAgee.txt" download>View Code</a></p>
+
+        <p><strong>LiDAR Point Cloud Viewer &amp; Vegetation Stratum Filter — Xeri v2.0 (Python):</strong> Desktop GUI tool (<code>laspy</code>, <code>tkinter</code>, <code>scipy</code>) to visualize point clouds, filter herbaceous/shrub strata, and export ground meshes to PLY.<br>
+        <a href="códigos/xeri2v0.py" download>View Code</a></p>
+      </div>
+
+      <h2 class="code-category">Hydrology, Watersheds &amp; Climate Balance</h2>
+      <div class="code-list">
+        <p><strong>SCS Curve Number Surface Runoff (PyQGIS):</strong> Computes spatial surface runoff (Q) from precipitation and Curve Number rasters with initial abstraction condition.<br>
+        <a href="códigos/escurrimiento_bh.py" download>View Code</a></p>
+
+        <p><strong>SMN Weather Station Scraper (R Markdown):</strong> Scrapes and parses Mexican National Meteorological Service (SMN) station tables by state into CSV.<br>
+        <a href="códigos/descarganc.Rmd" download>View Code</a></p>
+
+        <p><strong>Monthly Weather Station Extractor (Python / Colab Notebook):</strong> Downloads and extracts monthly meteorological station records into structured CSV tables.<br>
+        <a href="códigos/extraccionDatosMensaules (1).ipynb" download>View Code</a></p>
+
+        <p><strong>Climate Time-Series Imputation (R):</strong> Fills missing hydrometeorological records using linear interpolation, <code>VIM</code>, and <code>missForest</code>.<br>
+        <a href="códigos/completardatos.R" download>View Code</a></p>
+
+        <p><strong>Spatial Temperature Interpolation (R Markdown):</strong> Interpolates station temperature surfaces over a study region using <code>terra</code> with shaded relief overlays.<br>
+        <a href="códigos/interpolaciones.Rmd" download>View Code</a></p>
+
+        <p><strong>Walter–Lieth Climate Diagram (R):</strong> Generates ombrothermic climate diagrams from station time series using <code>climatol</code>.<br>
+        <a href="códigos/walter_lieth.R" download>View Code</a></p>
+
+        <p><strong>Köppen Climate Classification (R Markdown):</strong> Computes climate normals and Köppen classification for a watershed study area.<br>
+        <a href="códigos/2_Koppen.Rmd" download>View Code</a></p>
+
+        <p><strong>Watershed Delineation &amp; DEM Conditioning (R / Whitebox):</strong> Downloads DEMs and performs depression filling, single-cell pit removal, and least-cost breaching.<br>
+        <a href="códigos/3_Cuencas.Rmd" download>View Code</a></p>
+
+        <p><strong>Climate &amp; Rainfall Anomaly Analysis (R Markdown):</strong> Evaluates station-level, regional, and 24-hour maximum precipitation anomalies.<br>
+        <a href="códigos/4_Anomalias.Rmd" download>View Code</a></p>
+
+        <p><strong>Watershed Morphometric Parameters (R Markdown):</strong> Calculates drainage network and basin morphometric indices in km and km².<br>
+        <a href="códigos/5_Parametros.Rmd" download>View Code</a></p>
+
+        <p><strong>Potential Evapotranspiration — Thornthwaite (R Markdown):</strong> Computes monthly heat indices and corrected potential evapotranspiration (ETP).<br>
+        <a href="códigos/6_ETP.Rmd" download>View Code</a></p>
+      </div>
+
+      <h2 class="code-category">Data Automation &amp; Utilities</h2>
+      <div class="code-list">
+        <p><strong>Batch CSV Merger (Python):</strong> Merges all CSV files inside a folder into a single unified file.<br>
+        <a href="códigos/unircsvencarpeta.py" download>View Code</a></p>
+
+        <p><strong>INEGI DENUE API Query (R):</strong> Queries and parses economic unit records around geographic coordinates from INEGI's DENUE API (token placeholder included).<br>
+        <a href="códigos/apinegi.R" download>View Code</a></p>
+
+        <p><strong>Automated Directory Builder (R):</strong> Generates structured nested folder hierarchies for hydrometeorological workflows.<br>
+        <a href="códigos/crearcarpetas.R" download>View Code</a></p>
+      </div>
+    </section>
 
   </main>
 
   <footer>
-    <p>&copy; Contact (Whatsapp):+52 5536366287. mcerickmendoza23@gmail.com.</p>
+    <p>&copy; Contact (Whatsapp): +52 5536366287. mcerickmendoza23@gmail.com.</p>
   </footer>
 
 </body>

@@ -1,0 +1,110 @@
+// Cargar polígono de recorte
+var lwgs = ee.FeatureCollection('projects/ee-alemendoza/assets/lwgs');
+Map.addLayer(lwgs, {color: 'red'}, 'Área de estudio');
+
+// Filtrar imagen Sentinel-2 de junio 2019
+var imagen = imageCollection
+  .filterDate('2019-07-01', '2019-07-30')
+  .filterBounds(lwgs)
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20))
+  .first();
+
+// Recortar la imagen usando el polígono
+var rec = imagen.clip(lwgs);
+Map.centerObject(lwgs, 12);
+Map.addLayer(rec, {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000}, 'Sentinel-2 junio 2019');
+
+// Cargar el raster de entrenamiento y renombrar la banda
+
+var raster_entrenamiento_float = ee.Image('projects/ee-alemendoza/assets/entrena').rename('clase');
+var raster_entrenamiento = raster_entrenamiento_float.toInt();
+
+// Visualizar el raster de entrenamiento
+Map.addLayer(raster_entrenamiento, {
+  min: 2, 
+  max: 21, 
+  palette: [
+    '#e6194b', '#3cb44b', '#4363d8', '#ffe119', '#f58231', '#911eb4',
+    '#46f0f0', '#f032e6', '#bcf60c', '#fabebe', '#008080', '#e6beff',
+    '#9a6324', '#fffac8', '#800000', '#aaffc3', '#808000', '#ffd8b1',
+    '#000075', '#808080'
+  ]
+}, 'Raster de entrenamiento');
+
+// Vectorizar los píxeles del raster de entrenamiento
+var puntosEntrenamiento = raster_entrenamiento.reduceToVectors({
+  geometry: lwgs.geometry(),
+  scale: 30,
+  geometryType: 'centroid',
+  labelProperty: 'clase',
+});
+
+// Extraer muestras de entrenamiento
+var muestrasEntrenamiento = rec.select(['B2', 'B3', 'B4', 'B8'])
+  .sampleRegions({
+    collection: puntosEntrenamiento,
+    properties: ['clase'],
+    scale: 30
+  });
+
+// Visualizar puntos de entrenamiento
+Map.addLayer(muestrasEntrenamiento, {color: 'blue'}, 'Puntos de entrenamiento');
+
+// Entrenar el clasificador Random Forest
+var clasificador = ee.Classifier.smileRandomForest(100)
+  .train({
+    features: muestrasEntrenamiento,
+    classProperty: 'clase',
+    inputProperties: ['B2', 'B3', 'B4', 'B8']
+  });
+
+// Clasificar la imagen
+var imagenClasificada = rec.select(['B2', 'B3', 'B4', 'B8']).classify(clasificador);
+
+// Visualizar clasificación
+Map.addLayer(imagenClasificada, {
+  min: 2, max: 21,
+  palette: [
+    '#e6194b', '#3cb44b', '#4363d8', '#ffe119', '#f58231', '#911eb4',
+    '#46f0f0', '#f032e6', '#bcf60c', '#fabebe', '#008080', '#e6beff',
+    '#9a6324', '#fffac8', '#800000', '#aaffc3', '#808000', '#ffd8b1',
+    '#000075', '#808080'
+  ]
+}, 'Clasificación Random Forest');
+
+// Cargar la imagen de clasificación real (rewgs)
+var clasificacionReal = ee.Image('projects/ee-alemendoza/assets/rewgs'); // Cargar la imagen de clasificación real (rewgs)
+
+// Extraer muestras de validación (píxeles de la imagen de clasificación real y de la imagen clasificada)
+var validacion = clasificacionReal.addBands(imagenClasificada).sample({
+  region: lwgs, // Usamos la misma región de estudio (en este caso, el polígono 'lwgs')
+  scale: 30,
+  numPixels: 630, // Ajusta el número de píxeles a usar para la validación
+  tileScale: 12
+});
+
+// Crear una matriz de confusión: Compara las clases reales y las clases predichas
+var matrizConfusion = validacion.errorMatrix('b1', 'classification');
+
+// Imprimir la matriz de confusión
+print('Matriz de confusión:', matrizConfusion);
+
+// Calcular la exactitud global
+var exactitudGlobal = matrizConfusion.accuracy();
+print('Exactitud Global:', exactitudGlobal);
+
+// Mostrar el índice Kappa
+var kappa = matrizConfusion.kappa();
+print('Índice Kappa:', kappa);
+
+// Mostrar la matriz de confusión
+print('Matriz de confusión:', matrizConfusion.getInfo());
+
+// Precisión del usuario por clase
+var precisionUsuario = matrizConfusion.consumersAccuracy();
+print('Precisión del usuario por clase:', precisionUsuario);
+
+// Precisión del productor por clase
+var precisionProductor = matrizConfusion.producersAccuracy();
+print('Precisión del productor por clase:', precisionProductor);
+

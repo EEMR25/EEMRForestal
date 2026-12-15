@@ -1,0 +1,176 @@
+---
+title: "Thornwhite"
+output: html_document
+date: "2025-12-10"
+---
+
+```{r setup, include=FALSE}
+
+library(dplyr)
+library(tidyr)
+
+ruta_archivo <- "E:/SG25/SG/Clima/clima_SG.csv"
+
+
+
+datos <- read.csv(ruta_archivo, 
+                  header = TRUE, 
+                  sep = ",", 
+                  stringsAsFactors = FALSE,
+                  na.strings = c("NA", "N/A", "")) # Para tratar los NA de forma consistente
+
+
+cat("Dimensiones de los datos:", dim(datos), "\n")
+head(datos)
+str(datos)
+```
+
+```{r}
+
+Normales_Climatologicas <- datos %>%
+  
+  rename(
+    Estacion = nsta,
+    TemperaturaMedia = TEMPERATURA.MEDIA.MENSUAL,
+    LluviaTotal = LLUVIA.TOTAL.MENSUAL
+  ) %>%
+  mutate(
+ 
+    TemperaturaMedia = as.numeric(TemperaturaMedia),
+    LluviaTotal = as.numeric(LluviaTotal)
+  ) %>%
+  
+  mutate(
+    num_mes = case_when(
+      mth == "ene." ~ 1, mth == "feb." ~ 2, mth == "mar." ~ 3,
+      mth == "abr." ~ 4, mth == "may." ~ 5, mth == "jun." ~ 6,
+      mth == "jul." ~ 7, mth == "ago." ~ 8, mth == "sep." ~ 9,
+      mth == "oct." ~ 10, mth == "nov." ~ 11, mth == "dic." ~ 12,
+      TRUE ~ NA_integer_
+    )
+  ) %>%
+  
+  group_by(Estacion, num_mes, mth, lat, lon) %>% # Incluyo lat/lon para referencia
+  summarise(
+    T_media_Normal = mean(TemperaturaMedia, na.rm = TRUE),
+    P_Normal = mean(LluviaTotal, na.rm = TRUE),
+    N_datos = sum(!is.na(TemperaturaMedia)),
+    .groups = 'drop' 
+  ) %>%
+
+  arrange(Estacion, num_mes) %>%
+
+  select(Estacion, lat, lon, num_mes, Mes = mth, T_media_Normal, P_Normal, N_datos)
+
+
+cat("\n--- Normales Climatológicas Calculadas ---\n")
+print(Normales_Climatologicas)
+```
+```{r}
+
+Indices_I_a <- Normales_Climatologicas %>%
+  
+  #  índice de calor mensual (i)
+
+  mutate(
+    i_mensual = ifelse(T_media_Normal > 0, (T_media_Normal / 5)^1.514, 0)
+  ) %>%
+  
+  # sumar I y calcular a
+  group_by(Estacion, lat, lon) %>%
+  
+  # Calcular I (Índice de Calor Anual) y a (Exponente)
+  summarise(
+    # Suma de los índices mensuales
+    I_Anual = sum(i_mensual, na.rm = TRUE),
+    
+    # a
+    a_Exponente = (6.75e-7 * I_Anual^3) - (7.71e-5 * I_Anual^2) + (0.01792 * I_Anual) + 0.49239,
+    
+
+    lat = first(lat),
+    lon = first(lon),
+    
+    .groups = 'drop' 
+  ) %>%
+
+  select(Estacion, lat, lon, I_Anual, a_Exponente)
+
+cat("\n--- Indices de Calor Anual (I) y Exponentes (a) por Estación ---\n")
+print(Indices_I_a)
+```
+
+```{r}
+
+Datos_Completos_Thornthwaite <- Normales_Climatologicas %>%
+  left_join(Indices_I_a, by = c("Estacion", "lat", "lon"))
+
+cat("\n--- Normales con I y a Integrados (Primeras 12 filas) ---\n")
+print(head(Datos_Completos_Thornthwaite, 12))
+
+```
+
+```{r}
+#Corrección
+dias_mes <- data.frame(
+  num_mes = 1:12,
+  D = c(31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31) # Días promedio
+)
+
+HL_20N <- data.frame(
+  num_mes = 1:12,
+  HL = c(11.0, 11.4, 12.0, 12.6, 13.1, 13.3, 13.1, 12.6, 12.0, 11.4, 11.0, 10.8) # Horas Luz Promedio para 20°N
+)
+
+Factores_K <- dias_mes %>%
+  left_join(HL_20N, by = "num_mes") %>%
+
+  mutate(
+    Factor_K = (D / 30.0) * (HL / 12.0)
+  ) %>%
+  select(num_mes, Factor_K)
+
+```
+
+```{r}
+
+Datos_ETP <- Datos_Completos_Thornthwaite %>%
+  left_join(Factores_K, by = "num_mes")
+
+ETP_Calculada <- Datos_ETP %>%
+  mutate(
+    
+
+    ETP_no_ajustada = ifelse(
+      T_media_Normal > 0,
+      16 * (10 * T_media_Normal / I_Anual)^a_Exponente,
+      0
+    ),
+    
+
+    ETP_ajustada = ETP_no_ajustada * Factor_K
+  ) %>%
+
+  select(Estacion, lat, lon, num_mes, Mes, T_media_Normal, P_Normal, 
+         ETP_no_ajustada, Factor_K, ETP_ajustada)
+
+cat("\n--- Evapotranspiración Potencial (ETP) Calculada ---\n")
+print(ETP_Calculada)
+
+```
+```{r}
+
+carpeta_salida <- "E:/SG25/SG/Clima"
+nombre_archivo_salida <- "Normales_ETP_Thornthwaite.csv"
+ruta_salida <- file.path(carpeta_salida, nombre_archivo_salida)
+
+write.csv(ETP_Calculada, 
+          file = ruta_salida, 
+          row.names = FALSE,  # No guardar la columna de números de fila de R
+          fileEncoding = "UTF-8" # Para asegurar la codificación correcta
+          )
+
+cat(paste0("¡Tabla ETP_Calculada guardada con éxito!\nRevisa el archivo:\n", ruta_salida, "\n"))
+
+```
+

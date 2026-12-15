@@ -1,0 +1,320 @@
+---
+title: "5. Parámetros"
+output: html_document
+date: "2025-12-04"
+---
+
+```{r setup, include=FALSE}
+
+library(sf)
+library(terra)
+library(whitebox)
+library(tidyverse)
+
+path_shp <- "E:/SG25/SG/Vector/paisaje/microcuencas.shp"
+path_dem <- "E:/SG25/SG/Raster/Elevación/cemMejorado.tif"
+
+tmp_dir <- "C:/temp/wb_morfometria"
+dir.create(tmp_dir, showWarnings = FALSE, recursive = TRUE)
+
+threshold_cells <- 200
+
+buffer_m <- 50
+
+out_csv <- file.path(tmp_dir, "resultados_morfometricos_whitebox.csv")
+
+cuencas_shp <- st_read(path_shp, quiet = TRUE)
+dem_rast_all <- rast(path_dem)
+
+resultados <- tibble()
+
+for (i in seq_len(nrow(cuencas_shp))) {
+  cat("\n====================\nProcesando cuenca", i, "de", nrow(cuencas_shp), "...\n")
+
+  cuenca <- cuencas_shp[i, ]   # siempre sigue siendo sf
+
+  sf_geom_col <- attr(cuenca, "sf_column")
+  id_col_name <- names(cuenca)[names(cuenca) != sf_geom_col][1]
+  id_val <- as.character(cuenca[[id_col_name]])
+
+  cuenca_buf <- st_buffer(cuenca, dist = buffer_m)
+
+  dem_crop <- crop(dem_rast_all, cuenca_buf)
+  dem_mask <- mask(dem_crop, vect(cuenca_buf))
+
+  if (all(is.na(values(dem_mask)))) {
+    warning(paste("DEM recortado vacío para", id_val, "- se salta"))
+    next
+  }
+
+  dem_tif <- file.path(tmp_dir, paste0("dem_cuenca_", id_val, ".tif"))
+  writeRaster(dem_mask, dem_tif, overwrite = TRUE)
+
+  dem_filled_tif <- file.path(tmp_dir, paste0("dem_filled_", id_val, ".tif"))
+  d8_tif         <- file.path(tmp_dir, paste0("d8pointer_", id_val, ".tif"))
+  accum_tif      <- file.path(tmp_dir, paste0("flowacc_", id_val, ".tif"))
+  streams_tif    <- file.path(tmp_dir, paste0("streams_", id_val, ".tif"))
+  stra_tif       <- file.path(tmp_dir, paste0("strahler_", id_val, ".tif"))
+
+  wbt_fill_depressions(dem = dem_tif, output = dem_filled_tif, wd = tmp_dir, verbose = FALSE)
+
+  wbt_d8_pointer(dem = dem_filled_tif, output = d8_tif, wd = tmp_dir, verbose = FALSE)
+
+  wbt_d8_flow_accumulation(
+    input = dem_filled_tif,
+    output = accum_tif,
+    out_type = "cells",
+    wd = tmp_dir,
+    verbose = FALSE
+  )
+
+  wbt_extract_streams(
+    flow_accum = accum_tif,
+    output = streams_tif,
+    threshold = threshold_cells,
+    wd = tmp_dir,
+    verbose = FALSE
+  )
+
+  wbt_strahler_stream_order(
+    d8_pntr = d8_tif,
+    streams = streams_tif,
+    output = stra_tif,
+    wd = tmp_dir,
+    verbose = FALSE
+  )
+
+
+  dem_filled <- rast(dem_filled_tif)
+  acc_r      <- rast(accum_tif)
+  streams_r  <- rast(streams_tif)
+  stra_r     <- rast(stra_tif)
+
+
+  res_m <- res(dem_filled)[1]
+
+  Area_m2        <- as.numeric(st_area(cuenca))
+  Perimetro_m    <- as.numeric(st_length(st_boundary(cuenca)))
+  bb             <- st_bbox(cuenca)
+  Longitud_axial <- max(bb$xmax - bb$xmin, bb$ymax - bb$ymin)
+  Factor_forma   <- Area_m2 / (Longitud_axial^2)
+  Coef_comp      <- (0.282 * Perimetro_m) / sqrt(Area_m2)
+
+ 
+  Pendiente_rast <- terrain(dem_filled, "slope", unit = "degrees")
+  Elev_med       <- as.numeric(global(dem_filled, "mean", na.rm = TRUE))
+  Pend_med       <- as.numeric(global(Pendiente_rast, "mean", na.rm = TRUE))
+
+  # Drenaje
+  num_stream_cells <- as.numeric(global(streams_r, "sum", na.rm = TRUE))
+  Long_total_m     <- num_stream_cells * res_m
+  Ddens            <- Long_total_m / Area_m2
+
+  Orden_max <- as.numeric(global(stra_r, "max", na.rm = TRUE))
+  if (is.infinite(Orden_max) | is.na(Orden_max)) Orden_max <- NA
+  Long_cauce_ppal <- NA
+  Rb <- NA
+
+  fila <- tibble(
+    ID_Cuenca = id_val,
+    Area_km2 = Area_m2 / 1e6,
+    Perimetro_km = Perimetro_m / 1000,
+    Longitud_axial_km = Longitud_axial / 1000,
+    Factor_forma = Factor_forma,
+    Coef_compacidad = Coef_comp,
+    Elevacion_media_m = Elev_med,
+    Pendiente_media_deg = Pend_med,
+    Longitud_total_rios_km = Long_total_m / 1000,
+    Densidad_drenaje_km_km2 = Ddens,
+    Orden_maximo = Orden_max,
+    Longitud_rio_principal_km = Long_cauce_ppal,
+    Relacion_bifurcacion = Rb
+  )
+
+  resultados <- bind_rows(resultados, fila)
+  file.remove(dem_tif, dem_filled_tif, d8_tif, accum_tif, streams_tif, stra_tif)
+
+  cat(" -> Cuenca", id_val, "OK. Orden:", Orden_max, " Long. red (km):", round(Long_total_m/1000, 3), "\n")
+}
+
+write_csv(resultados, out_csv)
+
+cat("\n====================\n PROCESO COMPLETADO \nResultados en:\n", out_csv, "\n\n")
+
+```
+
+
+
+```{r setup, include=FALSE}
+
+library(sf)        # Para datos vectoriales y geometría
+library(tidyverse) # Para manejo de datos (dplyr, bind_rows)
+
+path_shp_cuencas <- "E:/SG25/SG/Vector/paisaje/microcuencas.shp"
+path_shp_red <- "E:/SG25/SG/Vector/Otros/RedHidrografica.shp" 
+
+cuencas_shp <- st_read(path_shp_cuencas)
+red_hidrografica <- st_read(path_shp_red) 
+
+if (st_crs(cuencas_shp) != st_crs(red_hidrografica)) {
+  print("ADVERTENCIA: Reproyectando Red Hidrográfica para coincidir con el SRC de las cuencas.")
+  red_hidrografica <- st_transform(red_hidrografica, st_crs(cuencas_shp))
+}
+
+resultados_morfometricos <- data.frame()
+
+print(paste("Iniciando análisis para", nrow(cuencas_shp), "microcuencas..."))
+
+for (i in 1:nrow(cuencas_shp)) {
+  
+
+  cuenca_actual <- cuencas_shp[i, ]
+  
+  id_col_name <- names(cuenca_actual)[!names(cuenca_actual) %in% c("geom", "Shape_Area", "Shape_Leng")][1]
+  id_cuenca <- cuenca_actual[[id_col_name]]
+  
+  print(paste("-> Procesando microcuenca:", id_cuenca))
+  
+  Area_m2 <- st_area(cuenca_actual) %>% as.numeric()
+  
+  Perimetro_m <- st_length(st_boundary(cuenca_actual)) %>% as.numeric()
+  
+  red_drenaje_recortada <- st_intersection(red_hidrografica, cuenca_actual)
+  
+  Longitud_total_rios_m <- st_length(red_drenaje_recortada) %>% sum() %>% as.numeric()
+  
+
+  Densidad_drenaje_m_m2 <- Longitud_total_rios_m / Area_m2
+  
+  
+  datos_calculados <- data.frame(
+    ID_Cuenca = id_cuenca,
+    # Parámetros en km y km² para facilitar la interpretación
+    Area_km2 = Area_m2 / 1e6, 
+    Perimetro_km = Perimetro_m / 1000,
+    Longitud_Corrientes_km = Longitud_total_rios_m / 1000,
+    Densidad_Drenaje_km_km2 = Densidad_drenaje_m_m2 * 1000 # (m/m²)*(1000 m/km) / (1000000 m²/km²) = km/km²
+  )
+  
+
+  resultados_morfometricos <- bind_rows(resultados_morfometricos, datos_calculados)
+} 
+
+
+write.csv(resultados_morfometricos, file.path(dirname(path_shp_cuencas), "Resultados_Morfometria_Vectorial.csv"), row.names = FALSE)
+
+
+```
+
+
+```{r}
+--
+
+library(sf)        
+library(terra)     
+library(ggplot2)   
+library(dplyr)    
+
+path_shp_cuencas <- "E:/SG25/SG/Vector/paisaje/microcuencas.shp"
+path_dem <- "E:/SG25/SG/Raster/Elevación/cemMejorado.tif"
+
+
+cuencas_shp <- st_read(path_shp_cuencas)
+dem_rast <- rast(path_dem)
+
+print("-> Fusionando microcuencas para obtener el perímetro total...")
+cuenca_total_sf <- st_union(cuencas_shp)
+
+path_shp_total <- file.path(dirname(path_shp_cuencas), "Perimetro_Total_Cuencas.shp")
+st_write(cuenca_total_sf, path_shp_total, append = FALSE, quiet = TRUE)
+print(paste("-> SHP del Perímetro Total creado en:", path_shp_total))
+
+cuenca_total_spat <- vect(cuenca_total_sf) 
+
+dem_recortado_total <- terra::crop(dem_rast, cuenca_total_spat)
+dem_recortado_total <- terra::mask(dem_recortado_total, cuenca_total_spat)
+print("-> DEM recortado con el perímetro total de las cuencas.")
+
+
+elevaciones <- values(dem_recortado_total, na.rm = TRUE)
+Area_total_m2 <- as.numeric(st_area(cuenca_total_sf))
+max_elevacion <- max(elevaciones)
+min_elevacion <- min(elevaciones)
+
+datos_hipsometricos <- data.frame(
+  Elevacion = elevaciones
+)
+
+datos_hipsometricos <- datos_hipsometricos %>%
+  mutate(
+    Proporcion_Area = 1 - ecdf(Elevacion)(Elevacion)
+  ) %>%
+
+  group_by(Elevacion) %>%
+  summarise(Proporcion_Area = first(Proporcion_Area)) %>%
+  ungroup() %>%
+
+  mutate(
+    Elevacion_Norm = (Elevacion - min_elevacion) / (max_elevacion - min_elevacion)
+  ) %>%
+  arrange(Elevacion)
+
+curva_hipsometrica <- ggplot(datos_hipsometricos, aes(x = Proporcion_Area, y = Elevacion_Norm)) +
+  geom_line(color = "#0072B2", linewidth = 1.2) +
+  geom_area(fill = "#56B4E9", alpha = 0.5) +
+  scale_x_continuous(labels = scales::percent, limits = c(0, 1)) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  labs(
+    title = paste("Curva Hipsométrica Global (Perímetro Total)"),
+    subtitle = paste("Elevación Máxima:", round(max_elevacion), "m | Área Total:", round(Area_total_m2 / 1e6, 2), "km²"),
+    x = "Proporción de Área Superior a la Elevación",
+    y = "Elevación Relativa Normalizada"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(plot.title = element_text(face = "bold"))
+
+print(curva_hipsometrica)
+
+```
+
+```{r}
+
+library(ggplot2)
+
+
+datos_hipsometricos <- data.frame(
+  Altitud = c(2325.0, 2425.0, 2525.0, 2625.0, 2725.0, 2825.0, 2925.0, 3025.0),
+  Area = c(73317485.87915719, 111890182.43286511, 135230389.23390165, 150308422.72756836, 158910534.70104456, 163763428.95230523, 165002226.60458443, 165321705.99911958)
+)
+
+area_total <- max(datos_hipsometricos$Area)
+datos_hipsometricos$Porcentaje_Area <- (datos_hipsometricos$Area / area_total) * 100
+
+print(datos_hipsometricos)
+
+grafico_hipso <- ggplot(datos_hipsometricos, aes(x = Porcentaje_Area, y = Altitud)) +
+ 
+  geom_line(color = "#0072B2", linewidth = 1.2) +
+ 
+  geom_point(color = "#0072B2", size = 3, shape = 21, fill = "white", stroke = 1) +
+  
+  labs(
+    title = "Curva Hipsométrica",
+    x = "Porcentaje de Área Acumulada (%)",
+    y = "Altitud (m)"
+  ) +
+ 
+  scale_x_continuous(limits = c(0, 100), breaks = seq(0, 100, 20)) +
+
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold", size = 16),
+    axis.title = element_text(size = 12),
+    panel.grid.minor = element_blank()
+  )
+
+
+print(grafico_hipso)
+
+```
+

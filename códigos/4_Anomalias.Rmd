@@ -1,0 +1,290 @@
+---
+title: 
+  \begin{center}
+  {\LARGE Tarea 2: Prospección de anomalías \\ Erick Eduardo Mendoza Ruiz}
+  \end{center}
+date: "2025-11-04"
+output: pdf_document
+---
+
+
+
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  dpi = 300,
+  fig.width = 8,
+  fig.height = 5,
+  dev = c("png", "pdf"),
+  fig.path = "figuras/",
+  fig.retina = 1
+)
+```
+
+
+
+Objetivos: 
+
+- Graficar las anomalías en la precipitación mensual de los registros de 2020-2025 con respecto a la media mensual histórica para una estación climatológica de la Sierra de Guadalupe
+-Graficar las anomalías en la precipitación mensual de los registros de 2020-2025 con respecto a la media mensual histórica para todas las estaciones climatológica de la Sierra de Guadalupe
+
+Metodología:
+
+Fueron seleccionadas las estasciones metereológicas que rodean a la Sierra de Guadalupe, con esta información se estructuró el archivo clima_SG.csv. 
+
+Primer código. En este código, se trabaja sobre la estación 9029, que se ubica en Gran Canal km 06+250 porque se trata de la estación con más registros. Para conocer el numero y años de registros usamos llamamos a "rangos_estaciones". En este primer código, producimos un gráfico con la comparación de dos magnitudes, la lluvia mensual de cada mes desde 2020 menos la pricipitación promedio por mes registrada en el periodo de 1952 hasta 2002.
+
+```{r }
+
+library(dplyr)
+library(ggplot2)
+library(readr)  
+
+niveles_meses <- c("ene.", "feb.", "mar.", "abr.", "may.", "jun.",
+                   "jul.", "ago.", "sep.", "oct.", "nov.", "dic.")
+
+clima <- read.csv("clima_SG.csv")
+if (!"nsta" %in% names(clima)) names(clima)[1] <- "nsta"
+
+
+str(clima)
+
+##Esta función la usamos para ver que estación tenía más información 
+
+rangos_estaciones <- clima %>%
+  group_by(nsta) %>%
+  summarise(
+    anio_inicio = min(yr, na.rm = TRUE),
+    anio_fin = max(yr, na.rm = TRUE),
+    n_registros = n()
+  ) %>%
+  arrange(nsta)
+
+print(rangos_estaciones)
+
+
+primera_est <- unique(clima$nsta)[3]
+
+
+clima_est <- clima %>% filter(nsta == primera_est)
+
+##Se agrupan los datos por año y mes para obtener el promedio.
+pph <- clima_est %>%
+  filter(yr >= 1952 & yr <= 2002) %>%
+  group_by(mth) %>%
+  summarise(pph = mean(LLUVIA.TOTAL.MENSUAL, na.rm = TRUE))
+
+ppact <- clima_est %>%
+  filter(yr >= 2020 & yr <= 2025) %>%
+  select(yr, mth, LLUVIA.TOTAL.MENSUAL) %>%
+  rename(ppact = LLUVIA.TOTAL.MENSUAL)
+
+
+df_final <- ppact %>%
+  left_join(pph, by = "mth") %>%
+  mutate(anomalia = ppact - pph)
+
+df_final <- df_final %>%
+  mutate(
+    nsta = primera_est,
+    oper = unique(clima_est$oper),
+    lat = unique(clima_est$lat),
+    lon = unique(clima_est$lon),
+    alt = unique(clima_est$alt)
+  ) %>%
+  select(nsta, oper, lat, lon, alt, yr, mth, ppact, pph, anomalia)
+
+
+df_final$mth <- factor(df_final$mth, levels = niveles_meses)
+
+# columna Fecha (primer día del mes)
+df_final$Fecha <- as.Date(paste(df_final$yr, as.numeric(df_final$mth), "01"),
+                          format = "%Y %m %d")
+
+g1 <- ggplot(df_final, aes(x = Fecha, y = anomalia, color = anomalia)) +
+  geom_segment(aes(x = Fecha, xend = Fecha, y = 0, yend = anomalia),
+               linewidth = 1.1, lineend = "round", color = "black") +  # borde base
+  geom_segment(aes(x = Fecha, xend = Fecha, y = 0, yend = anomalia, color = anomalia),
+               linewidth = 0.8, lineend = "round") +
+  geom_point(size = 1.8, stroke = 0.4, shape = 21, fill = "white", color = "black") +
+  scale_color_gradient2(low = "blue", mid = "white", high = "red", midpoint = 0) +
+  labs(
+    title = paste("Anomalía de precipitación mensual, estación", primera_est),
+    x = "Fecha",
+    y = "Anomalía (mm)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    panel.grid.minor = element_blank()
+  ) +
+  scale_x_date(date_breaks = "1 month", date_labels = "%Y-%b")
+
+g1
+
+# Guardar en alta resolución: 300 DPI y mínimo 900x900 px (8x5 in = 2400x1500 px)
+dir.create("figuras", showWarnings = FALSE)
+ggsave("figuras/1_anomalia_estacion_9029.png", plot = g1, width = 8, height = 5, dpi = 300)
+
+
+```
+La gráfica revela que en 2020-2021, 2021-2022 y 2022-2023, entre los meses de junio y julio se superóla precipitación histórica en más de 50 mm, y que de 2020 a 2023 se experimentaron periodos de estiaje más intensos que en el histórico. Una combinación como la de esos años donde llueve más que el promedio en temporal pero es más seco en estiaje puede promover incendios muy fuertes (crecimientos vigorosos de vegetación que rápidamente se vuelve combustible). Según otros trabajos que hemos realizado, coincide con la epoca de incendios 2020-2021 y 2019-2020, cuando se reportaron grandes incendios. En un panorama agrícola, implicaría muchos problemas económicos. 
+Segúndo código. Ahora vamos a analizar a nivel Sierra de Guadalupe. Para este caso, cada estación tiene un periodo de muestra distinto, entonces, vamos a promediar los meses de todos los años de cada estación desde 1952 hasta 2020 omitiendo los datos que no fueron capturados. Después se vuelve a hacer un promedio de la lluvia mensual con el promedio de los meses de cada estación, este es el promedio histórico de precipitación mensual. Luego, para cada mes desde 2020 se encuentra el promedio, agrupando todos los datos (de todas las estaciones) por mes. 
+```{r }
+prom_hist <- clima %>%
+  filter(yr >= 1952 & yr <= 2020) %>%
+  group_by(nsta, mth) %>%
+  summarise(pp_hist = mean(LLUVIA.TOTAL.MENSUAL, na.rm = TRUE),
+            .groups = "drop")
+
+prom_reg_hist <- prom_hist %>%
+  group_by(mth) %>%
+  summarise(pp_hist_regional = mean(pp_hist, na.rm = TRUE),
+            .groups = "drop")
+
+prom_act <- clima %>%
+  filter(yr >= 2020 & yr <= 2025) %>%
+  group_by(yr, mth) %>%
+  summarise(pp_act = mean(LLUVIA.TOTAL.MENSUAL, na.rm = TRUE),
+            .groups = "drop")
+
+df_anom <- prom_act %>%
+  left_join(prom_reg_hist, by = "mth") %>%
+  mutate(anomalia = pp_act - pp_hist_regional)
+
+df_anom$Fecha <- as.Date(paste(df_anom$yr, match(df_anom$mth, niveles_meses), "01"),
+                         format = "%Y %m %d")
+
+tabla_final <- df_anom %>%
+  select(yr, mth, pp_act, pp_hist_regional, anomalia)
+
+
+g2 <- ggplot(df_anom, aes(x = Fecha, y = anomalia)) +
+  geom_segment(aes(xend = Fecha, yend = 0),
+               linewidth = 1.1, color = "black", lineend = "round") +
+  geom_segment(aes(xend = Fecha, yend = 0, color = anomalia),
+               linewidth = 0.8, lineend = "round") +
+  geom_point(size = 1.8, shape = 21, fill = "white", color = "black") +
+  scale_color_gradient2(low = "blue", mid = "white", high = "red", midpoint = 0) +
+  labs(
+    title = "Anomalía promedio mensual de precipitación (2020–2025)\nSierra de Guadalupe",
+    x = "Fecha",
+    y = "Anomalía regional (mm)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    panel.grid.minor = element_blank()
+  ) +
+  scale_x_date(date_breaks = "1 month", date_labels = "%Y-%b")
+
+g2
+
+# Guardar en alta resolución: 300 DPI y mínimo 900x900 px (8x5 in = 2400x1500 px)
+ggsave("figuras/2_anomalia_regional_sg.png", plot = g2, width = 8, height = 5, dpi = 300)
+  
+```
+Con este enfoque, los datos parecen más claros. En 2020 se experimentó sequía, en el temporal de 2021 precipitó más de lo esperado, hasta 2024 se mantuno un clima sin gran variación en la precipitación exceptuando junio de 2023 donde precipitó cerca de 80 mm menos de lo esperado, en septiembre del mismo año, y febrero de 2024 donde llovío más de 50 mm de lo esperado. Desde entonces se han registrado más precipitación de lo habital en el tiempo de lluvias.   
+
+```{r }
+library(dplyr)
+
+
+lluvia_anual <- clima %>%
+  group_by(nsta, yr) %>%
+  summarise(
+    lluvia_total_anual = sum(LLUVIA.TOTAL.MENSUAL, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+prom_hist <- lluvia_anual %>%
+  filter(yr < 2020) %>%
+  summarise(
+    lluvia_hist_prom = mean(lluvia_total_anual, na.rm = TRUE)
+  ) %>%
+  pull(lluvia_hist_prom)
+
+prom_act <- lluvia_anual %>%
+  filter(yr >= 2020 & yr <= 2024) %>%   # <-- AQUI SE EXCLUYE 2025
+  summarise(
+    lluvia_act_prom = mean(lluvia_total_anual, na.rm = TRUE)
+  ) %>%
+  pull(lluvia_act_prom)
+
+
+anomalia_anual <- prom_act - prom_hist
+
+anomalia_anual
+
+```
+```{r}
+library(dplyr)
+library(ggplot2)
+if (!requireNamespace("lubridate", quietly = TRUE)) install.packages("lubridate")
+
+library(lubridate)
+
+niveles_meses <- c("ene.", "feb.", "mar.", "abr.", "may.", "jun.",
+                   "jul.", "ago.", "sep.", "oct.", "nov.", "dic.")
+
+
+max_hist <- clima %>%
+  filter(yr < 2020) %>%
+  group_by(mth) %>%
+  summarise(max_hist = max(LLUVIA.MÁXIMA.24.H., na.rm = TRUE),
+            .groups = "drop")
+
+
+max_act <- clima %>%
+  filter(yr >= 2020 & yr <= 2025) %>%
+  group_by(yr, mth) %>%
+  summarise(max_act = max(LLUVIA.MÁXIMA.24.H., na.rm = TRUE),
+            .groups = "drop")
+
+
+df_anom <- max_act %>%
+  left_join(max_hist, by = "mth") %>%
+  mutate(anomalia = max_act - max_hist,
+         mth = factor(mth, levels = niveles_meses),
+         Fecha = as.Date(paste(yr, match(mth, niveles_meses), "01"),
+                         format = "%Y %m %d"))
+
+
+tabla_final <- df_anom %>%
+  select(yr, mth, max_act, max_hist, anomalia)
+
+g3 <- ggplot(df_anom, aes(x = Fecha, y = anomalia, color = anomalia)) +
+  geom_segment(aes(x = Fecha, xend = Fecha, y = 0, yend = anomalia),
+               linewidth = 1.1, lineend = "round", color = "black") +
+  geom_segment(aes(x = Fecha, xend = Fecha, y = 0, yend = anomalia, color = anomalia),
+               linewidth = 0.8, lineend = "round") +
+  geom_point(size = 1.8, stroke = 0.4, shape = 21, fill = "white", color = "black") +
+  scale_color_gradient2(low = "blue", mid = "white", high = "red", midpoint = 0) +
+  labs(
+    title = "Anomalía mensual de lluvia máxima 24 h (2020–2024)\nSierra de Guadalupe",
+    x = "Fecha",
+    y = "Anomalía (mm)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1, size = 8),
+    panel.grid.minor = element_blank()
+  ) +
+  scale_x_date(date_breaks = "1 month", date_labels = "%Y-%b")
+
+g3
+
+# Guardar en alta resolución: 300 DPI y mínimo 900x900 px (8x5 in = 2400x1500 px)
+ggsave("figuras/3_anomalia_maxima_24h_sg.png", plot = g3, width = 8, height = 5, dpi = 300)
+
+```
+
+```{r}
+
+```
+

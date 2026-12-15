@@ -1,0 +1,125 @@
+---
+title: "cuencas"
+output: html_document
+date: "2025-11-30"
+---
+
+```{r setup, include=FALSE}
+
+install.packages("whitebox")
+whitebox::install_whitebox()
+
+library(whitebox)
+# library(raster)
+library(terra) #Me gustan mas las gráficas con terra usando plot
+library(sf)
+
+library(sp)
+library(RColorBrewer)
+library(elevatr)
+
+## --- LIBRERÍAS ---
+library(whitebox)
+library(terra)
+library(sf)
+library(elevatr)
+
+## --- ENTRADAS ---
+shp <- st_read("E:/SG25/SG/Vector/mcSG.shp") |> 
+       st_transform(6369)
+
+# Descarga DEM
+elevacion <- get_elev_raster(shp, z = 12)
+
+# Convertir RasterLayer → SpatRaster
+elevacion <- rast(elevacion)
+writeRaster(elevacion, "E:/SG25/SG/Raster/Elevación/dem.tif", overwrite=TRUE)
+
+## --- PRE-PROCESOS WHITEBOX ---
+dem_path <- "E:/SG25/SG/Raster/Elevación/dem.tif"
+fmiss_path <- "E:/SG25/SG/Raster/Elevación/filled-missing.tif"
+fscell_path <- "E:/SG25/SG/Raster/Elevación/dem_filled.tif"
+breach_path <- "E:/SG25/SG/Raster/Elevación/filled_breached.tif"
+
+# 1. Rellenar nodos faltantes
+wbt_fill_missing_data(input = dem_path, output = fmiss_path)
+
+# 2. Rellenar pits single-cell
+wbt_fill_single_cell_pits(dem = fmiss_path, output = fscell_path)
+
+# 3. Breach least-cost (silenciado)
+capture.output(
+  wbt_breach_depressions_least_cost(
+    dem = fscell_path,
+    output = breach_path,
+    dist = 3,
+    flat_increment = 0.0002
+  ),
+  file = "NUL"
+)
+
+## --- Cargar resultados ---
+r_fmiss  <- rast(fmiss_path)
+r_fscell <- rast(fscell_path)
+r_breach <- rast(breach_path)
+
+## --- DIFERENCIAS CORRECTAS ---
+dif_fmiss  <- r_fmiss  - elevacion
+dif_fscell <- r_fscell - elevacion
+dif_breach <- r_breach - elevacion
+
+## --- PLOTEO ---
+par(mfrow = c(2,2))
+
+plot(elevacion, main="Elevación original")
+plot(dif_fmiss,  main="Diferencia: fill missing")
+plot(dif_fscell, main="Diferencia: single cell pits")
+plot(dif_breach, main="Diferencia: breach depressions")
+
+
+ 
+knitr::opts_chunk$set(echo = TRUE)
+```
+```{r setup, include=FALSE}
+capture.output(wbt_d8_pointer(dem = "E:/SG25/SG/Raster/Elevación/filled_breached.tif",output = "E:/SG25/SG/Raster/Elevación/D8pointer.tif"),file=invisibleFile)
+par(mfrow = c(1, 2))
+plot(elevacion,main="Elevacion original")
+plot(rast('E:/SG25/SG/Raster/Elevación/D8pointer.tif'),main="D8pointer")
+
+capture.output(wbt_d8_flow_accumulation(input = 'E:/SG25/SG/Raster/Elevación/filled_breached.tif', output = 'E:/SG25/SG/Raster/Elevación/d8fa.tif', out_type = 'cells',log=F),file=invisibleFile)
+par(mfrow = c(1, 2))
+plot(elevacion,main="Elevacion original")
+plot(rast('E:/SG25/SG/Raster/Elevación/d8fa.tif'),main="Flow accumulation", col = colorRampPalette(brewer.pal(9,"Blues")[2:9])(100))
+
+capture.output(wbt_extract_streams(flow_accum = "E:/SG25/SG/Raster/Elevación/d8fa.tif",output = "E:/SG25/SG/Raster/Elevación/streams.tif",threshold = 100),file=invisibleFile)
+par(mfrow = c(1, 2))
+plot(elevacion,main="Elevacion original")
+plot(rast('E:/SG25/SG/Raster/Elevación/streams.tif'),main="Streams", col = colorRampPalette(brewer.pal(9,"Blues")[2:9])(100))
+
+capture.output(wbt_tributary_identifier( d8_pntr =  "E:/SG25/SG/Raster/Elevación/D8pointer.tif",  streams = "E:/SG25/SG/Raster/Elevación/streams.tif",  output = "E:/SG25/SG/Raster/Elevación/tributary.tif"),file=invisibleFile)
+par(mfrow = c(1, 2))
+plot(elevacion,main="Elevacion original")
+plot(rast('E:/SG25/SG/Raster/Elevación/tributary.tif'),main="Tributary", col = colorRampPalette(brewer.pal(9,"Blues")[2:9])(100))
+
+```
+
+```{r setup, include=FALSE}
+
+capture.output(wbt_basins(d8_pntr = "E:/SG25/SG/Raster/Elevación/D8pointer.tif", output = "E:/SG25/SG/Raster/Elevación/brush_watersheds.tif"),file=invisibleFile)
+
+par(mfrow = c(1, 2))
+shpt <- st_transform(shp, crs=crs(elevacion)) #El shape está en geográficas y el raster en utm
+plot(elevacion,main="Elevacion original")
+plot(st_geometry(shpt),border=rgb(0.65,0.45,0.45),lwd=3,add=T)
+plot(rast('E:/SG25/SG/Raster/Elevación/brush_watersheds.tif'),main="watersheds", col = colorRampPalette(brewer.pal(9,"Blues")[2:9])(100))
+plot(st_geometry(shpt),add=TRUE,border=rgb(0.45,0.45,0.65),lwd=3)
+
+```
+
+```{r setup, include=FALSE}
+
+```
+
+
+
+
